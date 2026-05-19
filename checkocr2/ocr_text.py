@@ -7,6 +7,18 @@ from datetime import datetime
 
 from .ocr_runtime_options import DEFAULT_RATE_DECIMAL_PLACES, normalize_rate_decimal_places
 
+# Pre-compile translation table for rate text cleaning to avoid chaining .replace()
+RATE_CLEAN_TRANSLATE = str.maketrans(
+    {
+        "%": "",
+        " ": "",
+        ",": ".",
+        "쨌": ".",
+        "·": ".",
+        "ㆍ": ".",
+    }
+)
+
 
 def is_valid_date_format(value: str) -> bool:
     if not re.fullmatch(r"\d{4}/\d{2}/\d{2}", value):
@@ -57,14 +69,10 @@ def clean_date_text(text: str) -> str:
 
 def clean_rate_text(text: str, precision: int = DEFAULT_RATE_DECIMAL_PLACES) -> str:
     precision = normalize_rate_decimal_places(precision)
-    cleaned = (
-        text.replace("%", "")
-        .replace(" ", "")
-        .replace(",", ".")
-        .replace("쨌", ".")
-        .replace("·", ".")
-        .replace("ㆍ", ".")
-    )
+
+    # Performance optimization: Use precompiled str.translate instead of chained replace()
+    cleaned = text.translate(RATE_CLEAN_TRANSLATE)
+
     cleaned = re.sub(r"[^\d.]", "", cleaned)
     if cleaned.count(".") > 1:
         parts = cleaned.split(".")
