@@ -14,9 +14,7 @@ def quit_app(app: Any) -> None:
             try:
                 worker_thread.join(timeout=2)
                 if worker_thread.is_alive:
-                    app.logger.warning(
-                        "작업 스레드가 종료 시간 내에 응답하지 않았습니다."
-                    )
+                    app.logger.warning("작업 스레드가 종료 시간 내에 응답하지 않았습니다.")
             except (AttributeError, RuntimeError) as exc:
                 app.logger.error(f"작업 스레드 종료 중 오류 발생: {exc}")
 

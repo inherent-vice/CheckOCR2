@@ -101,9 +101,7 @@ def promote_fixtures(
             min_by_field=minimums,
         )
         if not report["ready_for_baseline"]:
-            raise ValueError(
-                "promoted fixture audit failed: " + "; ".join(report["errors"])
-            )
+            raise ValueError("promoted fixture audit failed: " + "; ".join(report["errors"]))
         if not dry_run:
             audit_path.replace(output_csv)
     finally:
@@ -127,10 +125,7 @@ def read_fixture_rows(path: Path) -> list[dict[str, str]]:
         raise FileNotFoundError(f"draft CSV not found: {path}")
     with path.open("r", encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
-        return [
-            {field: str(row.get(field, "") or "") for field in FIELDNAMES}
-            for row in reader
-        ]
+        return [{field: str(row.get(field, "") or "") for field in FIELDNAMES} for row in reader]
 
 
 def validate_output_csv(draft_csv: Path, output_csv: Path) -> None:

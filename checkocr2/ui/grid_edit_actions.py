@@ -35,7 +35,13 @@ def on_cell_double_click(app: Any, event: Any) -> None:
     app._editing_cell_entry = tk.Entry(app.grid_tree, font=("Segoe UI", 9))
     app.theme_manager.register_widget(
         app._editing_cell_entry,
-        {"bg": "white", "fg": "on_surface", "insertbackground": "on_surface", "relief": "solid", "bd": 1},
+        {
+            "bg": "white",
+            "fg": "on_surface",
+            "insertbackground": "on_surface",
+            "relief": "solid",
+            "bd": 1,
+        },
     )
     app.theme_manager.apply_theme_to_all_widgets()
 
@@ -44,8 +50,12 @@ def on_cell_double_click(app: Any, event: Any) -> None:
     app._editing_cell_entry.focus_set()
     app._editing_cell_entry.select_range(0, tk.END)
 
-    app._editing_cell_entry.bind("<Return>", lambda _event, ri=row_index, cn=col_name: app._save_cell_edit(ri, cn))
-    app._editing_cell_entry.bind("<KP_Enter>", lambda _event, ri=row_index, cn=col_name: app._save_cell_edit(ri, cn))
+    app._editing_cell_entry.bind(
+        "<Return>", lambda _event, ri=row_index, cn=col_name: app._save_cell_edit(ri, cn)
+    )
+    app._editing_cell_entry.bind(
+        "<KP_Enter>", lambda _event, ri=row_index, cn=col_name: app._save_cell_edit(ri, cn)
+    )
     app._editing_cell_entry.bind("<Escape>", lambda _event: app._cancel_cell_edit())
     app._editing_cell_entry.bind(
         "<FocusOut>",

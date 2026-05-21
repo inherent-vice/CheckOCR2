@@ -38,9 +38,7 @@ def save_current_as_preset(app: Any) -> None:
             messagebox.showwarning("경고", "유효한 프리셋 이름을 입력해주세요.")
             return
     else:
-        dialog_name = simpledialog.askstring(
-            "프리셋 저장", "프리셋 이름을 입력하세요:", parent=app
-        )
+        dialog_name = simpledialog.askstring("프리셋 저장", "프리셋 이름을 입력하세요:", parent=app)
         if not dialog_name:
             return
         name = dialog_name

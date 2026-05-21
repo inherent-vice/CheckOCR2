@@ -20,13 +20,9 @@ def create_day(source: Path, day: str, *, png_count: int = 2) -> Path:
     day_dir = source / f"List_CouponCheck_({day})"
     day_dir.mkdir(parents=True)
     (source / f"List_CouponCheck_({day}).xlsx").write_bytes(b"workbook-" + day.encode())
-    (source / f"List_CouponCheck_({day})_updated.xlsx").write_bytes(
-        b"updated-" + day.encode()
-    )
+    (source / f"List_CouponCheck_({day})_updated.xlsx").write_bytes(b"updated-" + day.encode())
     for index in range(png_count):
-        Image.new("RGB", (10 + index, 20), "white").save(
-            day_dir / f"KR{day}{index:02d}.png"
-        )
+        Image.new("RGB", (10 + index, 20), "white").save(day_dir / f"KR{day}{index:02d}.png")
     return day_dir
 
 
@@ -170,4 +166,3 @@ def test_prepare_real_data_workspace_cli_writes_manifest(tmp_path):
     manifest = json.loads(result.stdout)
     assert manifest["status"] == "ready"
     assert (output_dir / "real_data_manifest.json").exists()
-

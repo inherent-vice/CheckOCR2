@@ -11,7 +11,9 @@ def test_ensure_repo_venv_noops_inside_repo_venv(monkeypatch):
 
     monkeypatch.setattr(launcher_bootstrap.sys, "executable", str(repo_python))
     monkeypatch.setattr(launcher_bootstrap.sys, "argv", ["check_capture_ocr.py"])
-    monkeypatch.setattr(launcher_bootstrap.os, "execv", lambda path, args: calls.append((path, args)))
+    monkeypatch.setattr(
+        launcher_bootstrap.os, "execv", lambda path, args: calls.append((path, args))
+    )
 
     launcher_bootstrap.ensure_repo_venv()
 
@@ -24,7 +26,9 @@ def test_ensure_repo_venv_reexecs_when_not_using_repo_python(monkeypatch):
 
     monkeypatch.setattr(launcher_bootstrap.sys, "executable", r"C:\Windows\System32\python.exe")
     monkeypatch.setattr(launcher_bootstrap.sys, "argv", ["check_capture_ocr.py", "--foo"])
-    monkeypatch.setattr(launcher_bootstrap.os, "execv", lambda path, args: calls.append((path, args)))
+    monkeypatch.setattr(
+        launcher_bootstrap.os, "execv", lambda path, args: calls.append((path, args))
+    )
 
     launcher_bootstrap.ensure_repo_venv()
 

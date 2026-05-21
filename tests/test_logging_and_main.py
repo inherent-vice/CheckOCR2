@@ -77,13 +77,9 @@ def test_setup_logging_installs_owned_handlers_on_root(tmp_path):
     log_path = tmp_path / "ocr_app.log"
     session_path = tmp_path / "sessions" / "session.log"
 
-    logger = setup_logging(
-        events, log_path=log_path, session_log_path=session_path
-    )
+    logger = setup_logging(events, log_path=log_path, session_log_path=session_path)
     logger.info("hello")
-    logger = setup_logging(
-        events, log_path=log_path, session_log_path=session_path
-    )
+    logger = setup_logging(events, log_path=log_path, session_log_path=session_path)
 
     owned = _owned_root_handlers()
     assert len(owned) == 3
@@ -101,18 +97,14 @@ def test_setup_logging_defaults_to_rotating_appdata_log(tmp_path, monkeypatch):
     monkeypatch.chdir(cwd)
     monkeypatch.setenv("APPDATA", str(appdata))
 
-    logger = setup_logging(
-        events, max_bytes=128, backup_count=2, enable_session_log=False
-    )
+    logger = setup_logging(events, max_bytes=128, backup_count=2, enable_session_log=False)
     logger.info("hello")
 
     log_root = appdata / "CheckOCR2" / "logs"
     assert (log_root / "ocr_app.log").exists()
     assert not (cwd / "ocr_app.log").exists()
     rotating = [
-        handler
-        for handler in _owned_root_handlers()
-        if isinstance(handler, RotatingFileHandler)
+        handler for handler in _owned_root_handlers() if isinstance(handler, RotatingFileHandler)
     ]
     assert rotating, "rotating file handler must be attached to the root logger"
     assert rotating[0].maxBytes == 128
@@ -151,9 +143,7 @@ def test_setup_logging_writes_session_file_with_rich_format(tmp_path):
     log_path = tmp_path / "ocr_app.log"
     session_path = tmp_path / "sessions" / "specific.log"
 
-    logger = setup_logging(
-        events, log_path=log_path, session_log_path=session_path
-    )
+    logger = setup_logging(events, log_path=log_path, session_log_path=session_path)
     logger.info("session hello")
 
     for handler in logging.getLogger().handlers:
@@ -230,9 +220,7 @@ def test_log_session_banner_emits_version_and_paths(tmp_path, caplog):
     log_path = tmp_path / "ocr_app.log"
     session_path = tmp_path / "sessions" / "banner.log"
 
-    logger = setup_logging(
-        events, log_path=log_path, session_log_path=session_path
-    )
+    logger = setup_logging(events, log_path=log_path, session_log_path=session_path)
 
     with caplog.at_level(logging.INFO, logger="OCRApp"):
         log_session_banner(logger, extra={"테마": "modern_blue"})

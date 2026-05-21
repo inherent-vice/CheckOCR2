@@ -20,8 +20,20 @@ def test_report_output_path_uses_input_stem_next_to_excel_output(tmp_path):
 
 def test_finalize_run_report_counts_blank_fields_and_writes_json(tmp_path):
     rows = [
-        {CODE_COL: "A001", NAME_COL: "Alpha", DATE_COL: "2026/05/08", RATE_COL: "3.500", STATUS_COL: STATUS_DONE},
-        {CODE_COL: "A002", NAME_COL: "Beta", DATE_COL: "", RATE_COL: "4.000", STATUS_COL: "capture failed"},
+        {
+            CODE_COL: "A001",
+            NAME_COL: "Alpha",
+            DATE_COL: "2026/05/08",
+            RATE_COL: "3.500",
+            STATUS_COL: STATUS_DONE,
+        },
+        {
+            CODE_COL: "A002",
+            NAME_COL: "Beta",
+            DATE_COL: "",
+            RATE_COL: "4.000",
+            STATUS_COL: "capture failed",
+        },
     ]
     report = create_run_report(
         output_dir=str(tmp_path),

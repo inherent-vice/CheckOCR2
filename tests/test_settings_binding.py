@@ -139,14 +139,29 @@ def test_apply_ui_settings_writes_vars_and_advanced_settings():
     )
 
     assert (app.click_x.get(), app.click_y.get()) == (1, 2)
-    assert (app.allarea_x1.get(), app.allarea_y1.get(), app.allarea_x2.get(), app.allarea_y2.get()) == (3, 4, 5, 6)
-    assert (app.datearea_x1.get(), app.datearea_y1.get(), app.datearea_x2.get(), app.datearea_y2.get()) == (
+    assert (
+        app.allarea_x1.get(),
+        app.allarea_y1.get(),
+        app.allarea_x2.get(),
+        app.allarea_y2.get(),
+    ) == (3, 4, 5, 6)
+    assert (
+        app.datearea_x1.get(),
+        app.datearea_y1.get(),
+        app.datearea_x2.get(),
+        app.datearea_y2.get(),
+    ) == (
         7,
         8,
         9,
         10,
     )
-    assert (app.ratearea_x1.get(), app.ratearea_y1.get(), app.ratearea_x2.get(), app.ratearea_y2.get()) == (
+    assert (
+        app.ratearea_x1.get(),
+        app.ratearea_y1.get(),
+        app.ratearea_x2.get(),
+        app.ratearea_y2.get(),
+    ) == (
         11,
         12,
         13,
@@ -177,7 +192,12 @@ def test_apply_ui_settings_uses_existing_legacy_defaults_for_partial_payloads():
     apply_ui_settings(app, {"click_point": (1, 2)})
 
     assert (app.click_x.get(), app.click_y.get()) == (1, 2)
-    assert (app.allarea_x1.get(), app.allarea_y1.get(), app.allarea_x2.get(), app.allarea_y2.get()) == (
+    assert (
+        app.allarea_x1.get(),
+        app.allarea_y1.get(),
+        app.allarea_x2.get(),
+        app.allarea_y2.get(),
+    ) == (
         15,
         200,
         1845,

@@ -68,9 +68,7 @@ def check_ocr_repeatability(
     errors: list[str] = []
     warnings: list[str] = []
     if len(reports) < min_runs:
-        errors.append(
-            f"repeatability requires at least {min_runs} runs: {len(reports)} provided"
-        )
+        errors.append(f"repeatability requires at least {min_runs} runs: {len(reports)} provided")
 
     for index, report in enumerate(reports, start=1):
         check = check_benchmark_report(report, f"repeat run {index}")
@@ -122,9 +120,7 @@ def field_summaries(report: dict[str, Any]) -> dict[str, dict[str, Any]]:
     if not isinstance(summaries, dict):
         return {}
     return {
-        str(field): summary
-        for field, summary in summaries.items()
-        if isinstance(summary, dict)
+        str(field): summary for field, summary in summaries.items() if isinstance(summary, dict)
     }
 
 

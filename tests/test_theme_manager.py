@@ -106,7 +106,9 @@ def test_theme_manager_applies_widget_ttk_and_log_styles(monkeypatch):
     assert app.log_text_widget.tags["ERROR"] == {"foreground": manager.get_color("danger")}
     assert app.refresh_grid_tags_called is True
     assert FakeStyle.instances[0].theme_uses == ["clam"]
-    configured_styles = [style_name for style_name, _kwargs in FakeStyle.instances[0].configure_calls]
+    configured_styles = [
+        style_name for style_name, _kwargs in FakeStyle.instances[0].configure_calls
+    ]
     assert "Treeview" in configured_styles
     assert "TCombobox" in configured_styles
 
@@ -122,9 +124,7 @@ def test_theme_manager_passes_through_style_and_unknown_color_keys(monkeypatch):
     manager.apply_theme_to_all_widgets()
 
     assert combo_widget.configure_calls == [{"style": "TCombobox"}]
-    assert not any(
-        "위젯 스타일 적용 오류" in msg for msg in app.logger.warning_messages
-    )
+    assert not any("위젯 스타일 적용 오류" in msg for msg in app.logger.warning_messages)
 
 
 def test_theme_manager_changes_theme_and_preserves_legacy_export(ocr_module, monkeypatch):

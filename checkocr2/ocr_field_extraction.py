@@ -104,7 +104,9 @@ def extract_ocr_field_text(
     image_open: Callable[[str], Image.Image] = Image.open,
     array_factory: Callable[[Image.Image], Any] = np.array,
     read_ocr_text_func: Callable[..., Any] = read_ocr_text,
-    extract_text_with_confidence_func: Callable[..., tuple[str, float | None]] = extract_text_with_confidence,
+    extract_text_with_confidence_func: Callable[
+        ..., tuple[str, float | None]
+    ] = extract_text_with_confidence,
     confidence_is_accepted_func: Callable[[float | None, Any], bool] = confidence_is_accepted,
     normalize_confidence_threshold_func: Callable[[Any], float] = normalize_confidence_threshold,
     cleanup_temp_ocr_image_func: Callable[..., Any] = cleanup_temp_ocr_image,

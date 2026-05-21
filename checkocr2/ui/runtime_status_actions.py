@@ -64,9 +64,7 @@ def write_package_smoke_status_for_app(
                 None,
             ),
             requested_ocr_engine=(
-                configured_ocr_engine(settings_manager)
-                if settings_manager is not None
-                else None
+                configured_ocr_engine(settings_manager) if settings_manager is not None else None
             ),
             **engine_metadata,
             startup_trace_file=startup_trace_path(),

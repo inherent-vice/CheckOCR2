@@ -99,7 +99,9 @@ def test_relocate_area_keeps_vars_when_cancelled():
         app.allarea_x2,
         app.allarea_y2,
         "primary",
-        drag_overlay_factory=lambda *args, **kwargs: SimpleNamespace(x1=None, y1=None, x2=None, y2=None),
+        drag_overlay_factory=lambda *args, **kwargs: SimpleNamespace(
+            x1=None, y1=None, x2=None, y2=None
+        ),
     )
 
     assert (app.allarea_x1.get(), app.allarea_y1.get()) == (1, 2)
@@ -165,7 +167,9 @@ def test_legacy_app_coordinate_methods_delegate(ocr_module, monkeypatch):
     monkeypatch.setattr(
         ocr_module,
         "relocate_area_action",
-        lambda app_ref, x1, y1, x2, y2, color: calls.append(("area", app_ref, x1, y1, x2, y2, color)),
+        lambda app_ref, x1, y1, x2, y2, color: calls.append(
+            ("area", app_ref, x1, y1, x2, y2, color)
+        ),
     )
     monkeypatch.setattr(
         ocr_module,
@@ -182,7 +186,23 @@ def test_legacy_app_coordinate_methods_delegate(ocr_module, monkeypatch):
     assert calls == [
         ("click", app),
         ("area", app, app.allarea_x1, app.allarea_y1, app.allarea_x2, app.allarea_y2, "primary"),
-        ("area", app, app.datearea_x1, app.datearea_y1, app.datearea_x2, app.datearea_y2, "success"),
-        ("area", app, app.ratearea_x1, app.ratearea_y1, app.ratearea_x2, app.ratearea_y2, "warning"),
+        (
+            "area",
+            app,
+            app.datearea_x1,
+            app.datearea_y1,
+            app.datearea_x2,
+            app.datearea_y2,
+            "success",
+        ),
+        (
+            "area",
+            app,
+            app.ratearea_x1,
+            app.ratearea_y1,
+            app.ratearea_x2,
+            app.ratearea_y2,
+            "warning",
+        ),
         ("preview", app),
     ]

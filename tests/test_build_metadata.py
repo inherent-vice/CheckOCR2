@@ -38,9 +38,7 @@ def test_build_metadata_can_include_paddle_profile_dependencies():
 
     assert metadata_payload["package_profile"] == "paddle"
     assert set(PADDLE_DEPENDENCIES).issubset(metadata_payload["dependencies"])
-    assert set(PADDLE_DEPENDENCIES).issubset(
-        release_dependency_names(include_paddle=True)
-    )
+    assert set(PADDLE_DEPENDENCIES).issubset(release_dependency_names(include_paddle=True))
 
 
 def test_write_build_metadata_round_trips_json(tmp_path):

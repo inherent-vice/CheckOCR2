@@ -40,7 +40,9 @@ def clean_folder_path(
         prefix = "\\\\"
         cleaned_path = original_path[1:]
         if logger:
-            logger.info(f"단일 백슬래시 UNC 경로 정규화: {original_path} -> {prefix + cleaned_path}")
+            logger.info(
+                f"단일 백슬래시 UNC 경로 정규화: {original_path} -> {prefix + cleaned_path}"
+            )
     elif original_path.startswith("//"):
         is_unc = True
         prefix = "\\\\"

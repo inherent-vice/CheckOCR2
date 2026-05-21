@@ -92,9 +92,7 @@ def load_cases(
         fieldnames = set(reader.fieldnames or [])
         missing_columns = sorted(required_columns - fieldnames)
         if missing_columns:
-            raise ValueError(
-                f"Fixture CSV missing columns: {', '.join(missing_columns)}"
-            )
+            raise ValueError(f"Fixture CSV missing columns: {', '.join(missing_columns)}")
         rows = list(reader)
     if not rows and not allow_empty:
         raise ValueError(f"Fixture CSV has no cases: {fixture_csv}")
@@ -142,9 +140,7 @@ def validate_output_path(output_json: Path | None, allow_repo_output: bool) -> N
         return
     allowed_dir = (root / ".analysis_tmp").resolve()
     if not is_relative_to(resolved, allowed_dir):
-        raise ValueError(
-            "Write benchmark reports under .analysis_tmp/ or pass --allow-repo-output"
-        )
+        raise ValueError("Write benchmark reports under .analysis_tmp/ or pass --allow-repo-output")
 
 
 def normalize(field: str, text: str) -> str:
@@ -240,13 +236,9 @@ def summarize_field_stats(
             "evaluated_cases": evaluated,
             "missing_cases": stats["missing_cases"],
             "invalid_path_cases": stats["invalid_path_cases"],
-            "exact_accuracy": (
-                (stats["exact_matches"] / evaluated) if evaluated else 0.0
-            ),
+            "exact_accuracy": ((stats["exact_matches"] / evaluated) if evaluated else 0.0),
             "blank_count": stats["blank_count"],
-            "blank_on_expected_nonempty_count": stats[
-                "blank_on_expected_nonempty_count"
-            ],
+            "blank_on_expected_nonempty_count": stats["blank_on_expected_nonempty_count"],
             "false_positive_count": stats["false_positive_count"],
             "p95_latency_ms": round(p95(stats["latencies_ms"]), 2),
         }
@@ -254,9 +246,7 @@ def summarize_field_stats(
 
 
 def run_benchmark(args: argparse.Namespace) -> dict[str, Any]:
-    cases = load_cases(
-        args.fixture_csv, args.limit, allow_empty=args.allow_empty_fixture
-    )
+    cases = load_cases(args.fixture_csv, args.limit, allow_empty=args.allow_empty_fixture)
     validate_benchmark_cases(cases)
     allowlist_mode = getattr(args, "allowlist_mode", "none")
     report: dict[str, Any] = {
@@ -289,9 +279,7 @@ def run_benchmark(args: argparse.Namespace) -> dict[str, Any]:
     fixture_dir = args.fixture_csv.parent
     latencies_ms: list[float] = []
     field_stats: dict[str, dict[str, Any]] = {}
-    exact = blank = blank_on_expected_nonempty = false_positive = missing = (
-        invalid_path
-    ) = 0
+    exact = blank = blank_on_expected_nonempty = false_positive = missing = invalid_path = 0
 
     for case in cases:
         field = case.get("field", "")
@@ -337,7 +325,11 @@ def run_benchmark(args: argparse.Namespace) -> dict[str, Any]:
                 default_ocr_languages(args.engine),
                 gpu=args.gpu,
             )
-        active_reader = rate_reader if args.engine == "paddle" and field_key == "rate" and rate_reader is not None else reader
+        active_reader = (
+            rate_reader
+            if args.engine == "paddle" and field_key == "rate" and rate_reader is not None
+            else reader
+        )
         image = Image.open(crop_path).convert("RGB")
         image = upscale_image(
             image,
@@ -366,9 +358,7 @@ def run_benchmark(args: argparse.Namespace) -> dict[str, Any]:
         stats["evaluated_cases"] += 1
         stats["exact_matches"] += int(matched)
         stats["blank_count"] += int(not normalized)
-        stats["blank_on_expected_nonempty_count"] += int(
-            bool(expected) and not normalized
-        )
+        stats["blank_on_expected_nonempty_count"] += int(bool(expected) and not normalized)
         stats["false_positive_count"] += int(not expected and bool(normalized))
         stats["latencies_ms"].append(latency)
         report["results"].append(

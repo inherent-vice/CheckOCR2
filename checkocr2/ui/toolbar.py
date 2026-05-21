@@ -13,11 +13,9 @@ class ThemeManagerLike(Protocol):
     available_themes: dict[str, dict[str, str]]
     current_theme_key: str
 
-    def register_widget(self, widget: object, style_config: dict[str, object]) -> None:
-        ...
+    def register_widget(self, widget: object, style_config: dict[str, object]) -> None: ...
 
-    def change_theme(self, theme_key: str) -> None:
-        ...
+    def change_theme(self, theme_key: str) -> None: ...
 
 
 class ToolbarHost(Protocol):
@@ -27,11 +25,9 @@ class ToolbarHost(Protocol):
     stop_btn: object
     theme_combo: object
 
-    def run_ocr_process(self) -> None:
-        ...
+    def run_ocr_process(self) -> None: ...
 
-    def stop_processing_ui_initiated(self) -> None:
-        ...
+    def stop_processing_ui_initiated(self) -> None: ...
 
 
 def create_simple_toolbar(app: ToolbarHost) -> None:
@@ -96,13 +92,20 @@ def create_simple_toolbar(app: ToolbarHost) -> None:
         font=("Segoe UI", 8),
         style="TCombobox",
     )
-    app.theme_combo["values"] = [theme["name"] for theme in app.theme_manager.available_themes.values()]
-    app.theme_combo.set(app.theme_manager.available_themes[app.theme_manager.current_theme_key]["name"])
+    app.theme_combo["values"] = [
+        theme["name"] for theme in app.theme_manager.available_themes.values()
+    ]
+    app.theme_combo.set(
+        app.theme_manager.available_themes[app.theme_manager.current_theme_key]["name"]
+    )
     app.theme_combo.pack(side="right", padx=(0, 8))
-    app.theme_combo.bind("<<ComboboxSelected>>", lambda _event: app.theme_manager.change_theme(
-        next(
-            key
-            for key, theme_val in app.theme_manager.available_themes.items()
-            if theme_val["name"] == app.theme_var.get()
-        )
-    ))
+    app.theme_combo.bind(
+        "<<ComboboxSelected>>",
+        lambda _event: app.theme_manager.change_theme(
+            next(
+                key
+                for key, theme_val in app.theme_manager.available_themes.items()
+                if theme_val["name"] == app.theme_var.get()
+            )
+        ),
+    )

@@ -150,7 +150,9 @@ def test_check_live_smoke_workspace_rejects_manifest_paths_outside_output_dir(tm
     report = check_live_smoke_workspace(manifest_path)
 
     assert report["accepted"] is False
-    assert any("expected_output_workbook must be under output_dir" in error for error in report["errors"])
+    assert any(
+        "expected_output_workbook must be under output_dir" in error for error in report["errors"]
+    )
 
 
 def test_check_live_smoke_workspace_rejects_stopped_error_and_low_processed_reports(tmp_path):

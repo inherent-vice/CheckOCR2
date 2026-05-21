@@ -116,7 +116,9 @@ def validate_workspace_target(
         (ROOT / ".analysis_tmp").resolve(),
         Path(tempfile.gettempdir()).resolve(),
     ]
-    if any(output_dir == allowed or is_relative_to(output_dir, allowed) for allowed in allowed_roots):
+    if any(
+        output_dir == allowed or is_relative_to(output_dir, allowed) for allowed in allowed_roots
+    ):
         return
     if not allow_unsafe_output:
         raise ValueError(
@@ -269,4 +271,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

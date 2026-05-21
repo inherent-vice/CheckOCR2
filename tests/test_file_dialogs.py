@@ -14,10 +14,7 @@ def test_output_folder_for_input_file_uses_parent_and_cleaner():
         seen.append(path)
         return path.replace("\\", "/")
 
-    assert (
-        output_folder_for_input_file(r"C:\input\sample.xlsx", clean_folder=clean)
-        == "C:/input"
-    )
+    assert output_folder_for_input_file(r"C:\input\sample.xlsx", clean_folder=clean) == "C:/input"
     assert seen == [r"C:\input"]
 
 
@@ -52,10 +49,5 @@ def test_output_folder_initial_dir_falls_back_to_existing_unc_share():
 
 
 def test_output_folder_initial_dir_returns_none_for_missing_path():
-    assert (
-        output_folder_initial_dir(
-            r"\\server\missing\folder", exists=lambda _path: False
-        )
-        is None
-    )
+    assert output_folder_initial_dir(r"\\server\missing\folder", exists=lambda _path: False) is None
     assert output_folder_initial_dir("   ", exists=lambda _path: True) is None

@@ -78,9 +78,7 @@ def test_async_ocr_initialization_enables_start_after_ready(ocr_module, monkeypa
     assert app.stop_btn.last_config == {"state": "disabled"}
 
 
-def test_async_ocr_initialization_keeps_start_disabled_after_failure(
-    ocr_module, monkeypatch
-):
+def test_async_ocr_initialization_keeps_start_disabled_after_failure(ocr_module, monkeypatch):
     monkeypatch.setattr(ocr_module.threading, "Thread", ImmediateThread)
     app = make_app(ocr_module, ready=False)
 
@@ -129,9 +127,7 @@ def test_runtime_state_update_without_smoke_env_does_not_require_workflow_manage
     assert app.stop_btn.last_config == {"state": ready_ui.stop_button_state}
 
 
-def test_run_ocr_process_is_blocked_while_ocr_is_loading(
-    ocr_module, monkeypatch, tmp_path
-):
+def test_run_ocr_process_is_blocked_while_ocr_is_loading(ocr_module, monkeypatch, tmp_path):
     warnings = []
     app = make_app(ocr_module, ready=False)
     app.ocr_initializing = True

@@ -18,7 +18,9 @@ def test_validate_ocr_start_blocks_empty_grid_first():
     assert result.is_valid is False
     assert result.severity == WARNING
     assert result.title == "경고"
-    assert result.message == "처리할 데이터가 없습니다. Excel 파일을 로드하거나 데이터를 추가하세요."
+    assert (
+        result.message == "처리할 데이터가 없습니다. Excel 파일을 로드하거나 데이터를 추가하세요."
+    )
 
 
 def test_validate_ocr_start_does_not_probe_output_folder_for_empty_grid():
@@ -75,7 +77,10 @@ def test_validate_ocr_start_blocks_when_ocr_failed_to_initialize():
     assert result.is_valid is False
     assert result.severity == ERROR
     assert result.title == "오류"
-    assert result.message == "OCR 엔진이 초기화되지 않았습니다. 프로그램을 재시작하거나 설정을 확인하세요."
+    assert (
+        result.message
+        == "OCR 엔진이 초기화되지 않았습니다. 프로그램을 재시작하거나 설정을 확인하세요."
+    )
 
 
 def test_validate_ocr_start_accepts_ready_inputs():

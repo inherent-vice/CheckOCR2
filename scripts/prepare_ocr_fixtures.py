@@ -92,9 +92,7 @@ def prepare_fixtures(
     if csv_path.exists() and not overwrite and not dry_run:
         raise FileExistsError(f"fixture CSV already exists: {csv_path}")
 
-    report_rows = (
-        load_report_rows(run_report) if run_report and fill_expected_from_report else {}
-    )
+    report_rows = load_report_rows(run_report) if run_report and fill_expected_from_report else {}
     source_run_value = source_run or infer_source_run(source_dir, run_report)
     crop_files = discover_crop_files(source_dir)
     if not crop_files:
@@ -130,9 +128,7 @@ def prepare_fixtures(
         )
 
     if existing_outputs:
-        raise FileExistsError(
-            "fixture crop already exists: " + ", ".join(existing_outputs[:3])
-        )
+        raise FileExistsError("fixture crop already exists: " + ", ".join(existing_outputs[:3]))
 
     summary = {
         "source_dir": str(source_dir),
@@ -224,11 +220,7 @@ def validate_output_target(
     allow_unsafe_output: bool = False,
 ) -> None:
     csv_path = Path(csv_name)
-    if (
-        csv_path.is_absolute()
-        or csv_path.name != csv_name
-        or csv_path.parent != Path(".")
-    ):
+    if csv_path.is_absolute() or csv_path.name != csv_name or csv_path.parent != Path("."):
         raise ValueError(f"csv_name must be a filename, not a path: {csv_name}")
     if csv_path.suffix.lower() != ".csv":
         raise ValueError(f"csv_name must end with .csv: {csv_name}")
@@ -250,8 +242,7 @@ def validate_output_target(
         Path(tempfile.gettempdir()).resolve(),
     ]
     if any(
-        output_dir == allowed or is_relative_to(output_dir, allowed)
-        for allowed in allowed_roots
+        output_dir == allowed or is_relative_to(output_dir, allowed) for allowed in allowed_roots
     ):
         return
     if not allow_unsafe_output:

@@ -554,14 +554,10 @@ def main(argv: list[str] | None = None) -> int:
                 else None
             ),
             live_smoke_report=(
-                load_json(args.live_smoke_json)
-                if args.live_smoke_json is not None
-                else None
+                load_json(args.live_smoke_json) if args.live_smoke_json is not None else None
             ),
             repeatability_report=(
-                load_json(args.repeatability_json)
-                if args.repeatability_json is not None
-                else None
+                load_json(args.repeatability_json) if args.repeatability_json is not None else None
             ),
             require_live_comparison=args.require_live_comparison,
             require_live_smoke=args.require_live_smoke,

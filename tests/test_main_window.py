@@ -172,9 +172,7 @@ def test_create_left_panel_content_builds_scrollable_frame_and_sections(monkeypa
 
     scrollable_frame = FakeFrame.created[0]
     assert scrollable_frame.args == (parent,)
-    assert scrollable_frame.pack_calls == [
-        {"fill": "both", "expand": True, "padx": 0, "pady": 0}
-    ]
+    assert scrollable_frame.pack_calls == [{"fill": "both", "expand": True, "padx": 0, "pady": 0}]
     assert app.calls == [
         ("file", scrollable_frame),
         ("coordinates", scrollable_frame),

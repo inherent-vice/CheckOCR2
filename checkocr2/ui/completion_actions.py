@@ -69,9 +69,7 @@ def finalize_export_and_complete(
     output_workbook = workbook_path_factory(output_dir_str, input_excel_path_str)
     try:
         output_workbook = (
-            app.data_manager.export_grid_to_excel_data(
-                output_dir_str, input_excel_path_str
-            )
+            app.data_manager.export_grid_to_excel_data(output_dir_str, input_excel_path_str)
             or output_workbook
         )
     except (OSError, ValueError, ImportError, ExcelIOError) as export_exc:
@@ -79,9 +77,7 @@ def finalize_export_and_complete(
     export_timing_ms = {"export_ms": round((clock() - export_started) * 1000, 3)}
 
     report_manager = (
-        report_manager
-        if report_manager is not None
-        else getattr(app, "ocr_workflow_manager", app)
+        report_manager if report_manager is not None else getattr(app, "ocr_workflow_manager", app)
     )
     current_report = getattr(report_manager, "_current_run_report", None)
     if current_report is not None:
@@ -90,9 +86,7 @@ def finalize_export_and_complete(
             for row_report in current_report.get("rows", [])
         }
         existing_metadata = {
-            row_report.get("index"): {
-                "ocr_confidence": row_report.get("ocr_confidence")
-            }
+            row_report.get("index"): {"ocr_confidence": row_report.get("ocr_confidence")}
             for row_report in current_report.get("rows", [])
             if row_report.get("ocr_confidence")
         }
@@ -104,16 +98,12 @@ def finalize_export_and_complete(
         )
         summary = current_report.get("summary", {})
         if export_error is None and not output_workbook.exists():
-            export_error = (
-                f"Export workbook was not found after export: {output_workbook}"
-            )
+            export_error = f"Export workbook was not found after export: {output_workbook}"
         finalize_run_report(
             current_report,
             app.data_manager.excel_data,
             processed_count=int(summary.get("processed_count", 0) or 0),
-            total_items=int(
-                summary.get("total_items", len(app.data_manager.excel_data)) or 0
-            ),
+            total_items=int(summary.get("total_items", len(app.data_manager.excel_data)) or 0),
             stopped=bool(summary.get("stopped", False)),
             output_workbook_path=output_workbook,
             export_timing_ms=export_timing_ms,

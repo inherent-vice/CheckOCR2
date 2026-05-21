@@ -89,7 +89,9 @@ def parse_legacy_finalize_export(data: object) -> FinalizeExportRequest:
     if not isinstance(data, tuple | list):
         raise TypeError("finalize export payload must be a sequence")
     if len(data) != 4:
-        raise ValueError("finalize export payload requires output, input, processed count, and total items")
+        raise ValueError(
+            "finalize export payload requires output, input, processed count, and total items"
+        )
 
     output_dir, input_path, processed_count, total_items = data
     if not isinstance(processed_count, int) or not isinstance(total_items, int):

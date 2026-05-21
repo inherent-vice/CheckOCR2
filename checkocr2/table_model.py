@@ -95,7 +95,9 @@ def rows_for_copy(rows: list[dict[str, str]], indices: list[int]) -> ClipboardSe
 
 
 def rates_for_copy(rows: list[dict[str, str]], indices: list[int]) -> ClipboardSelection:
-    copied_rates = [grid_cell_text(rows[index].get(RATE_COL, "")) for index in indices if 0 <= index < len(rows)]
+    copied_rates = [
+        grid_cell_text(rows[index].get(RATE_COL, "")) for index in indices if 0 <= index < len(rows)
+    ]
     return ClipboardSelection(text="\n".join(copied_rates), count=len(copied_rates))
 
 
@@ -125,7 +127,9 @@ def apply_grid_update(rows: list[dict[str, Any]], update: GridUpdate) -> GridUpd
 
 
 def status_is_error(status: str) -> bool:
-    return status in ERROR_STATUS_VALUES or any(keyword in status for keyword in ERROR_STATUS_KEYWORDS)
+    return status in ERROR_STATUS_VALUES or any(
+        keyword in status for keyword in ERROR_STATUS_KEYWORDS
+    )
 
 
 def grid_row_values(row: dict[str, str]) -> tuple[str, str, str, str, str]:

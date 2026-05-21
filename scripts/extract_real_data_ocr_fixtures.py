@@ -203,10 +203,7 @@ def extract_real_data_ocr_fixture_days(
         "skipped_blank_expected_count": skipped_blank_expected,
         "layout": layout,
         "roi": {
-            layout_name: {
-                field: format_roi(roi)
-                for field, roi in field_rois.items()
-            }
+            layout_name: {field: format_roi(roi) for field, roi in field_rois.items()}
             for layout_name, field_rois in roi_by_layout.items()
         },
         "dry_run": dry_run,
@@ -278,9 +275,9 @@ def plan_day_fixture_rows(
             planned_crops.append(
                 {
                     "source": image_path,
-                        "destination": destination,
-                        "field": field,
-                        "roi": roi,
+                    "destination": destination,
+                    "field": field,
+                    "roi": roi,
                 }
             )
             rows.append(
@@ -294,9 +291,9 @@ def plan_day_fixture_rows(
                         f"source={day_dir.name}/images/{code}.png; "
                         "expected_from_updated_workbook; "
                         f"layout={image_layout}; "
-                            f"roi_profile={roi_profile}; "
-                            f"roi={format_roi(roi)}"
-                        ),
+                        f"roi_profile={roi_profile}; "
+                        f"roi={format_roi(roi)}"
+                    ),
                 }
             )
 
@@ -352,7 +349,9 @@ def roi_profile_for_image(image_path: Path, layout: str) -> str:
 
 
 _FULL_SCAN_READER: Any | None = None
-_FULL_SCAN_ROI_CACHE: dict[tuple[str, int], dict[str, tuple[float, float, float, float] | None]] = {}
+_FULL_SCAN_ROI_CACHE: dict[
+    tuple[str, int], dict[str, tuple[float, float, float, float] | None]
+] = {}
 
 
 def get_full_scan_reader() -> Any:
@@ -455,7 +454,9 @@ def validate_inputs(
         (ROOT / "tests" / "fixtures" / "ocr_crops").resolve(),
         Path(tempfile.gettempdir()).resolve(),
     ]
-    if any(output_dir == allowed or is_relative_to(output_dir, allowed) for allowed in allowed_roots):
+    if any(
+        output_dir == allowed or is_relative_to(output_dir, allowed) for allowed in allowed_roots
+    ):
         return
     if not allow_unsafe_output:
         raise ValueError(
@@ -469,7 +470,9 @@ def find_updated_workbook(day_dir: Path) -> Path:
     if not candidates:
         raise FileNotFoundError(f"updated workbook not found in: {day_dir}")
     if len(candidates) > 1:
-        raise ValueError("multiple updated workbooks found: " + ", ".join(path.name for path in candidates))
+        raise ValueError(
+            "multiple updated workbooks found: " + ", ".join(path.name for path in candidates)
+        )
     return candidates[0]
 
 

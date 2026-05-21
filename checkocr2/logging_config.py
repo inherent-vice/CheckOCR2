@@ -186,9 +186,7 @@ def setup_logging(
 
     if enable_session_log:
         resolved_session_path = (
-            Path(session_log_path)
-            if session_log_path is not None
-            else default_session_log_path()
+            Path(session_log_path) if session_log_path is not None else default_session_log_path()
         )
         resolved_session_path.parent.mkdir(parents=True, exist_ok=True)
         session_handler = logging.FileHandler(resolved_session_path, encoding="utf-8")

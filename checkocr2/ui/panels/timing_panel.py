@@ -7,8 +7,7 @@ from typing import Protocol
 
 
 class ThemeManagerLike(Protocol):
-    def register_widget(self, widget: object, style_config: dict[str, object]) -> None:
-        ...
+    def register_widget(self, widget: object, style_config: dict[str, object]) -> None: ...
 
 
 class TimingPanelHost(Protocol):
@@ -21,8 +20,7 @@ class TimingPanelHost(Protocol):
         parent: object,
         title: str,
         fill_parent: bool = False,
-    ) -> object:
-        ...
+    ) -> object: ...
 
 
 def create_timing_panel(app: TimingPanelHost, parent: object) -> None:

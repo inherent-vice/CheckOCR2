@@ -193,8 +193,12 @@ def test_compare_reports_rejects_different_input_sequence():
 
 
 def test_compare_reports_rejects_different_input_workbook_path():
-    baseline = make_report([make_row(i, f"A{i:03d}") for i in range(10)], input_excel_path=r"C:\runs\a.xlsx")
-    candidate = make_report([make_row(i, f"A{i:03d}") for i in range(10)], input_excel_path=r"C:\runs\b.xlsx")
+    baseline = make_report(
+        [make_row(i, f"A{i:03d}") for i in range(10)], input_excel_path=r"C:\runs\a.xlsx"
+    )
+    candidate = make_report(
+        [make_row(i, f"A{i:03d}") for i in range(10)], input_excel_path=r"C:\runs\b.xlsx"
+    )
 
     report = compare_reports(baseline, candidate, min_rows=10)
 
@@ -204,8 +208,12 @@ def test_compare_reports_rejects_different_input_workbook_path():
 
 
 def test_compare_reports_can_allow_different_input_workbook_path():
-    baseline = make_report([make_row(i, f"A{i:03d}") for i in range(10)], input_excel_path=r"C:\runs\a.xlsx")
-    candidate = make_report([make_row(i, f"A{i:03d}") for i in range(10)], input_excel_path=r"C:\runs\b.xlsx")
+    baseline = make_report(
+        [make_row(i, f"A{i:03d}") for i in range(10)], input_excel_path=r"C:\runs\a.xlsx"
+    )
+    candidate = make_report(
+        [make_row(i, f"A{i:03d}") for i in range(10)], input_excel_path=r"C:\runs\b.xlsx"
+    )
 
     report = compare_reports(baseline, candidate, min_rows=10, require_same_input=False)
 

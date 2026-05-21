@@ -179,9 +179,7 @@ class CheckCaptureOCRApp(tk.Tk):
         self.center_window()
 
         self.message_queue = queue.Queue()
-        self.logger = setup_logging(
-            self.message_queue, install_exception_hooks=True
-        )
+        self.logger = setup_logging(self.message_queue, install_exception_hooks=True)
         log_session_banner(self.logger)
 
         self.settings_manager = UnifiedSettingsManager()
@@ -346,9 +344,20 @@ class CheckCaptureOCRApp(tk.Tk):
     def _relocate_area_generic(self, x1_var, y1_var, x2_var, y2_var, color_key):
         relocate_area_action(self, x1_var, y1_var, x2_var, y2_var, color_key)
 
-    def relocate_allarea(self): self._relocate_area_generic(self.allarea_x1, self.allarea_y1, self.allarea_x2, self.allarea_y2, "primary")
-    def relocate_datearea(self): self._relocate_area_generic(self.datearea_x1, self.datearea_y1, self.datearea_x2, self.datearea_y2, "success")
-    def relocate_ratearea(self): self._relocate_area_generic(self.ratearea_x1, self.ratearea_y1, self.ratearea_x2, self.ratearea_y2, "warning")
+    def relocate_allarea(self):
+        self._relocate_area_generic(
+            self.allarea_x1, self.allarea_y1, self.allarea_x2, self.allarea_y2, "primary"
+        )
+
+    def relocate_datearea(self):
+        self._relocate_area_generic(
+            self.datearea_x1, self.datearea_y1, self.datearea_x2, self.datearea_y2, "success"
+        )
+
+    def relocate_ratearea(self):
+        self._relocate_area_generic(
+            self.ratearea_x1, self.ratearea_y1, self.ratearea_x2, self.ratearea_y2, "warning"
+        )
 
     def update_preset_combo(self):
         update_preset_combo_action(self)
@@ -450,7 +459,6 @@ class CheckCaptureOCRApp(tk.Tk):
     def _finalize_processing_states(self):
         finalize_processing_states_action(self)
 
-
     # 엑셀 내보내기 및 최종 완료 처리를 담당하는 함수 (메인 스레드에서 호출됨)
     def _finalize_export_and_complete(self, output_dir_str, input_excel_path_str, summary_message):
         finalize_export_and_complete_action(
@@ -471,7 +479,6 @@ class CheckCaptureOCRApp(tk.Tk):
 
     def on_upscaling_toggle(self):
         toggle_upscaling_details_action(self)
-
 
 
 def main() -> int:

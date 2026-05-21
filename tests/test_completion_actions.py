@@ -73,9 +73,7 @@ class FakeApp:
         self.logger = FakeLogger()
         self.work_controller = FakeWorkController()
         self.data_manager = data_manager or FakeDataManager()
-        self.ocr_workflow_manager = report_manager or SimpleNamespace(
-            _current_run_report=None
-        )
+        self.ocr_workflow_manager = report_manager or SimpleNamespace(_current_run_report=None)
         self.runtime_states = []
         self.refresh_count = 0
         self.quick_save_count = 0
@@ -118,9 +116,7 @@ def test_complete_work_resets_state_refreshes_and_saves_without_dialog():
     assert app.refresh_count == 1
     assert app.quick_save_count == 1
     assert app.finalize_count == 0
-    assert app.logger.messages == [
-        "[_on_work_complete_ui_only] 함수 호출됨 (Main Thread)"
-    ]
+    assert app.logger.messages == ["[_on_work_complete_ui_only] 함수 호출됨 (Main Thread)"]
 
 
 def test_finalize_processing_states_for_app_uses_shared_workflow_finalizer():
@@ -140,12 +136,8 @@ def test_finalize_processing_states_for_app_uses_shared_workflow_finalizer():
         {STATUS_COL: STATUS_STOPPED},
         {STATUS_COL: ""},
     ]
-    assert app.logger.messages == [
-        "[_finalize_processing_states] 함수 호출됨 (Main Thread)"
-    ]
-    assert app.message_queue.items == [
-        ("log", "모든 처리 상태를 최종화했습니다.", "INFO")
-    ]
+    assert app.logger.messages == ["[_finalize_processing_states] 함수 호출됨 (Main Thread)"]
+    assert app.message_queue.items == [("log", "모든 처리 상태를 최종화했습니다.", "INFO")]
 
 
 def test_finalize_processing_states_for_app_logs_malformed_rows():
@@ -300,9 +292,7 @@ def test_finalize_export_and_complete_records_report_resets_and_shows_success(tm
 def test_finalize_export_and_complete_records_export_failure_and_skips_success(
     tmp_path,
 ):
-    rows = [
-        {"종목코드": "A001", "종목명": "Alpha", "날짜": "", "금리": "", "상태": "오류"}
-    ]
+    rows = [{"종목코드": "A001", "종목명": "Alpha", "날짜": "", "금리": "", "상태": "오류"}]
     report = {
         "rows": [],
         "summary": {"processed_count": 0, "total_items": 1, "stopped": False},
@@ -328,9 +318,7 @@ def test_finalize_export_and_complete_records_export_failure_and_skips_success(
     assert app.refresh_count == 1
     assert report_manager.flush_count == 1
     assert report["errors"] == ["Excel export failed: bad workbook"]
-    assert box.error_calls == [
-        (("Excel export failed", "Excel export failed: bad workbook"), {})
-    ]
+    assert box.error_calls == [(("Excel export failed", "Excel export failed: bad workbook"), {})]
     assert box.info_calls == []
 
 
@@ -466,9 +454,7 @@ def test_legacy_manager_finalize_export_uses_app_and_manager_report(
     manager.show_export_info = lambda *args, **kwargs: infos.append((args, kwargs))
     manager.show_export_error = lambda *args, **kwargs: errors.append((args, kwargs))
 
-    manager._finalize_export_and_complete(
-        str(tmp_path), str(tmp_path / "source.xlsx"), "done"
-    )
+    manager._finalize_export_and_complete(str(tmp_path), str(tmp_path / "source.xlsx"), "done")
 
     assert app.finalize_count == 1
     assert app.work_controller.reset_count == 0

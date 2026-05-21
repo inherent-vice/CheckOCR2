@@ -7,9 +7,7 @@ from typing import Protocol
 
 
 class ThemeManagerLike(Protocol):
-    def register_widget(
-        self, widget: object, style_config: dict[str, object]
-    ) -> None: ...
+    def register_widget(self, widget: object, style_config: dict[str, object]) -> None: ...
 
 
 class SectionFrameHost(Protocol):

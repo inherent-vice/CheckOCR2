@@ -134,9 +134,7 @@ def test_update_grid_status_labels_writes_current_summary_and_progress():
 
     grid_refresh_actions.update_grid_status_labels(app)
 
-    assert app.grid_status_label.config_calls == [
-        {"text": "총 3행 | 완료: 1 | 대기: 1 | 오류: 1"}
-    ]
+    assert app.grid_status_label.config_calls == [{"text": "총 3행 | 완료: 1 | 대기: 1 | 오류: 1"}]
     assert app.grid_progress_label.config_calls == [{"text": "진행률: 33.3%"}]
 
 
@@ -155,9 +153,7 @@ def test_update_grid_status_labels_allows_missing_progress_label():
 
     grid_refresh_actions.update_grid_status_labels(app)
 
-    assert app.grid_status_label.config_calls == [
-        {"text": "총 3행 | 완료: 1 | 대기: 1 | 오류: 1"}
-    ]
+    assert app.grid_status_label.config_calls == [{"text": "총 3행 | 완료: 1 | 대기: 1 | 오류: 1"}]
 
 
 def test_refresh_grid_tags_configures_status_colors():

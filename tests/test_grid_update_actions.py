@@ -40,8 +40,20 @@ class FakeLogger:
 class FakeDataManager:
     def __init__(self):
         self.excel_data = [
-            {CODE_COL: "A001", NAME_COL: "Alpha", DATE_COL: "", RATE_COL: "", STATUS_COL: STATUS_WAITING},
-            {CODE_COL: "B002", NAME_COL: "Beta", DATE_COL: "", RATE_COL: "", STATUS_COL: STATUS_WAITING},
+            {
+                CODE_COL: "A001",
+                NAME_COL: "Alpha",
+                DATE_COL: "",
+                RATE_COL: "",
+                STATUS_COL: STATUS_WAITING,
+            },
+            {
+                CODE_COL: "B002",
+                NAME_COL: "Beta",
+                DATE_COL: "",
+                RATE_COL: "",
+                STATUS_COL: STATUS_WAITING,
+            },
         ]
 
 
@@ -104,7 +116,9 @@ def test_legacy_app_grid_update_method_delegates(ocr_module, monkeypatch):
     app = object.__new__(ocr_module.CheckCaptureOCRApp)
     calls = []
 
-    monkeypatch.setattr(ocr_module, "handle_grid_update", lambda actual_app, data: calls.append((actual_app, data)))
+    monkeypatch.setattr(
+        ocr_module, "handle_grid_update", lambda actual_app, data: calls.append((actual_app, data))
+    )
 
     app._handle_grid_update(("processing", 0))
 

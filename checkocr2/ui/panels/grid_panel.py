@@ -8,8 +8,7 @@ from typing import Protocol
 
 
 class ThemeManagerLike(Protocol):
-    def register_widget(self, widget: object, style_config: dict[str, object]) -> None:
-        ...
+    def register_widget(self, widget: object, style_config: dict[str, object]) -> None: ...
 
 
 class GridPanelHost(Protocol):
@@ -23,39 +22,31 @@ class GridPanelHost(Protocol):
         parent: object,
         title: str,
         fill_parent: bool = False,
-    ) -> object:
-        ...
+    ) -> object: ...
 
-    def load_excel_to_grid(self) -> None:
-        ...
+    def load_excel_to_grid(self) -> None: ...
 
-    def add_empty_row_ui(self) -> None:
-        ...
+    def add_empty_row_ui(self) -> None: ...
 
-    def paste_from_clipboard_ui(self) -> None:
-        ...
+    def paste_from_clipboard_ui(self) -> None: ...
 
-    def delete_selected_rows_ui(self) -> None:
-        ...
+    def delete_selected_rows_ui(self) -> None: ...
 
-    def clear_all_data_ui(self) -> None:
-        ...
+    def clear_all_data_ui(self) -> None: ...
 
-    def copy_selected_rows_ui(self) -> None:
-        ...
+    def copy_selected_rows_ui(self) -> None: ...
 
-    def on_cell_double_click_ui(self, event: object) -> None:
-        ...
+    def on_cell_double_click_ui(self, event: object) -> None: ...
 
-    def show_context_menu_ui(self, event: object) -> None:
-        ...
+    def show_context_menu_ui(self, event: object) -> None: ...
 
-    def refresh_grid_tags(self) -> None:
-        ...
+    def refresh_grid_tags(self) -> None: ...
 
 
 def create_grid_panel(app: GridPanelHost, parent: object) -> None:
-    grid_section = app._create_section_frame_styled(parent, "📊 Excel 데이터 그리드", fill_parent=True)
+    grid_section = app._create_section_frame_styled(
+        parent, "📊 Excel 데이터 그리드", fill_parent=True
+    )
 
     control_frame = tk.Frame(grid_section)
     app.theme_manager.register_widget(control_frame, {"bg": "white"})
@@ -66,9 +57,21 @@ def create_grid_panel(app: GridPanelHost, parent: object) -> None:
     left_controls.pack(side="left", fill="x", expand=True, padx=(0, 5))
 
     left_buttons = [
-        ("📁 Excel 로드", app.load_excel_to_grid, {"bg": "primary", "fg": "white", "activebackground": "dark"}),
-        ("➕ 행 추가", app.add_empty_row_ui, {"bg": "success", "fg": "white", "activebackground": "dark"}),
-        ("📋 붙여넣기", app.paste_from_clipboard_ui, {"bg": "secondary", "fg": "white", "activebackground": "dark"}),
+        (
+            "📁 Excel 로드",
+            app.load_excel_to_grid,
+            {"bg": "primary", "fg": "white", "activebackground": "dark"},
+        ),
+        (
+            "➕ 행 추가",
+            app.add_empty_row_ui,
+            {"bg": "success", "fg": "white", "activebackground": "dark"},
+        ),
+        (
+            "📋 붙여넣기",
+            app.paste_from_clipboard_ui,
+            {"bg": "secondary", "fg": "white", "activebackground": "dark"},
+        ),
     ]
     for text, command, style in left_buttons:
         button = tk.Button(
@@ -87,8 +90,16 @@ def create_grid_panel(app: GridPanelHost, parent: object) -> None:
     right_controls.pack(side="right")
 
     right_buttons = [
-        ("🗑️ 선택 삭제", app.delete_selected_rows_ui, {"bg": "danger", "fg": "white", "activebackground": "dark"}),
-        ("🧹 전체 삭제", app.clear_all_data_ui, {"bg": "warning", "fg": "on_surface", "activebackground": "dark"}),
+        (
+            "🗑️ 선택 삭제",
+            app.delete_selected_rows_ui,
+            {"bg": "danger", "fg": "white", "activebackground": "dark"},
+        ),
+        (
+            "🧹 전체 삭제",
+            app.clear_all_data_ui,
+            {"bg": "warning", "fg": "on_surface", "activebackground": "dark"},
+        ),
     ]
     for text, command, style in right_buttons:
         button = tk.Button(

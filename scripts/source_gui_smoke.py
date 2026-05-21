@@ -149,7 +149,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def split_entrypoint(entrypoint: str) -> list[str]:
     parts = shlex.split(entrypoint, posix=os.name != "nt")
-    return [part[1:-1] if len(part) >= 2 and part[0] == part[-1] and part[0] in "\"'" else part for part in parts]
+    return [
+        part[1:-1] if len(part) >= 2 and part[0] == part[-1] and part[0] in "\"'" else part
+        for part in parts
+    ]
 
 
 def launch_source_entrypoint(command: list[str], cwd: Path) -> SmokeProcess:
@@ -410,16 +413,11 @@ def run_source_gui_smoke(
                     close_window=close_window,
                 )
                 report["clean_exit"] = clean_exit_report
-                if (
-                    not clean_exit_report.get("closed")
-                    or clean_exit_report.get("exit_code") != 0
-                ):
+                if not clean_exit_report.get("closed") or clean_exit_report.get("exit_code") != 0:
                     report.update(
                         {
                             "status": "clean_exit_failed",
-                            "error": clean_exit_report.get(
-                                "error", "Process did not exit cleanly"
-                            ),
+                            "error": clean_exit_report.get("error", "Process did not exit cleanly"),
                         }
                     )
                     exit_code = 1

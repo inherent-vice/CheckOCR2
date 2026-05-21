@@ -24,7 +24,9 @@ class DataManager:
             new_data, missing_columns = load_grid_rows(file_path)
             self.clear_all_data_internal()
             for target_col in missing_columns:
-                self.logger.warning(f"Excel 파일에 '{target_col}'에 해당하는 컬럼을 찾을 수 없습니다.")
+                self.logger.warning(
+                    f"Excel 파일에 '{target_col}'에 해당하는 컬럼을 찾을 수 없습니다."
+                )
             self.excel_data = new_data
             return len(self.excel_data)
         except (OSError, ValueError, ImportError, ExcelIOError) as exc:
@@ -68,13 +70,17 @@ class DataManager:
         new_file_path = updated_workbook_path(output_dir, input_file_path_str)
 
         try:
-            self.logger.debug(f"[export_grid_to_excel_data] 내보내기 직전 데이터: {self.excel_data}")
+            self.logger.debug(
+                f"[export_grid_to_excel_data] 내보내기 직전 데이터: {self.excel_data}"
+            )
             export_success_path = export_grid_rows(
                 self.excel_data,
                 new_file_path,
                 rate_decimal_places=self._rate_decimal_places_for_export(),
             )
-            self.message_queue.put(("log", f"결과 Excel 파일 저장 완료: {new_file_path}", "SUCCESS"))
+            self.message_queue.put(
+                ("log", f"결과 Excel 파일 저장 완료: {new_file_path}", "SUCCESS")
+            )
             return export_success_path
         except (OSError, ValueError, ImportError, ExcelIOError) as exc:
             self.message_queue.put(("log", f"Excel 파일 저장 실패: {exc}", "ERROR"))

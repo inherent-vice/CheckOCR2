@@ -60,9 +60,7 @@ def test_extract_real_data_ocr_fixtures_writes_crops_and_ground_truth(tmp_path):
     assert summary["field_counts"] == {"date": 1, "rate": 1}
     assert summary["skipped_blank_expected_count"] == 2
     csv_text = (output_dir / "ground_truth.csv").read_text(encoding="utf-8-sig")
-    assert csv_text.startswith(
-        "crop_path,field,expected_text,source_run,source_image_path,notes"
-    )
+    assert csv_text.startswith("crop_path,field,expected_text,source_run,source_image_path,notes")
     assert "KRTEST001_date.png" in csv_text
     assert "expected_from_updated_workbook" in csv_text
     date_crop = output_dir / "0001_20260513_KRTEST001_date.png"

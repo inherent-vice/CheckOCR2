@@ -167,9 +167,8 @@ def test_promote_fixtures_requires_audit_ready_candidate(tmp_path):
         )
 
     assert "missing crop file: missing.png" in str(exc_info.value)
-    assert (
-        "expected_text is not normalized for date.png: 20260511 -> 2026/05/11"
-        in str(exc_info.value)
+    assert "expected_text is not normalized for date.png: 20260511 -> 2026/05/11" in str(
+        exc_info.value
     )
 
 

@@ -155,7 +155,9 @@ def test_paste_from_clipboard_data_queues_errors_without_mutating_rows(ocr_modul
     manager.excel_data = [{CODE: "A001", NAME: "Alpha", DATE: "", RATE: "", STATUS: WAITING}]
 
     assert manager.paste_from_clipboard_data(None) == 0
-    assert manager.excel_data == [{CODE: "A001", NAME: "Alpha", DATE: "", RATE: "", STATUS: WAITING}]
+    assert manager.excel_data == [
+        {CODE: "A001", NAME: "Alpha", DATE: "", RATE: "", STATUS: WAITING}
+    ]
     queued = list(events.queue)
     assert queued[-1][0] == "error_messagebox"
     assert queued[-1][1] == "붙여넣기 중 오류"

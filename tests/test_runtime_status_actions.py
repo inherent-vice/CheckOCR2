@@ -60,7 +60,9 @@ def test_set_runtime_state_updates_buttons_and_writes_package_status(monkeypatch
     app = FakeApp(reader=object())
     written = []
     monkeypatch.setenv(PACKAGE_SMOKE_STATUS_FILE_ENV, "status.json")
-    monkeypatch.setattr(runtime_status_actions, "record_startup_event", lambda *args, **kwargs: None)
+    monkeypatch.setattr(
+        runtime_status_actions, "record_startup_event", lambda *args, **kwargs: None
+    )
     monkeypatch.setattr(
         runtime_status_actions,
         "write_package_smoke_status",
@@ -98,7 +100,9 @@ def test_set_runtime_state_without_run_button_still_writes_package_status(monkey
     app.run_btn = None
     written = []
     monkeypatch.setenv(PACKAGE_SMOKE_STATUS_FILE_ENV, "status.json")
-    monkeypatch.setattr(runtime_status_actions, "record_startup_event", lambda *args, **kwargs: None)
+    monkeypatch.setattr(
+        runtime_status_actions, "record_startup_event", lambda *args, **kwargs: None
+    )
     monkeypatch.setattr(
         runtime_status_actions,
         "write_package_smoke_status",
@@ -117,7 +121,9 @@ def test_set_runtime_state_without_smoke_env_does_not_require_workflow_manager(m
     app = FakeApp(reader=None)
     del app.ocr_workflow_manager
     monkeypatch.delenv(PACKAGE_SMOKE_STATUS_FILE_ENV, raising=False)
-    monkeypatch.setattr(runtime_status_actions, "record_startup_event", lambda *args, **kwargs: None)
+    monkeypatch.setattr(
+        runtime_status_actions, "record_startup_event", lambda *args, **kwargs: None
+    )
 
     runtime_status_actions.set_runtime_state(app, RuntimeState.READY)
 
@@ -140,7 +146,9 @@ def test_set_ocr_ready_ui_delegates_to_legacy_runtime_state_wrapper():
 
 
 def test_ready_or_error_state_reflects_reader_presence():
-    assert runtime_status_actions.ready_or_error_state(FakeApp(reader=object())) is RuntimeState.READY
+    assert (
+        runtime_status_actions.ready_or_error_state(FakeApp(reader=object())) is RuntimeState.READY
+    )
     assert runtime_status_actions.ready_or_error_state(FakeApp(reader=None)) is RuntimeState.ERROR
 
 

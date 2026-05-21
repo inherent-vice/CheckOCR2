@@ -23,8 +23,7 @@ def test_benchmark_script_dry_run_writes_report(tmp_path):
     fixture_dir.mkdir()
     fixture_csv = fixture_dir / "ground_truth.csv"
     fixture_csv.write_text(
-        "crop_path,field,expected_text,source_run,notes\n"
-        "missing.png,date,2026/05/08,unit,\n",
+        "crop_path,field,expected_text,source_run,notes\nmissing.png,date,2026/05/08,unit,\n",
         encoding="utf-8",
     )
     output_json = tmp_path / "report.json"
@@ -128,9 +127,7 @@ def test_benchmark_rejects_unignored_repo_output_path():
     with pytest.raises(ValueError, match="\\.analysis_tmp"):
         validate_output_path(Path("benchmark_report.json"), allow_repo_output=False)
 
-    validate_output_path(
-        Path(".analysis_tmp/benchmark_report.json"), allow_repo_output=False
-    )
+    validate_output_path(Path(".analysis_tmp/benchmark_report.json"), allow_repo_output=False)
 
 
 def test_benchmark_report_calculates_accuracy_blank_false_positive_and_confidence(
@@ -172,9 +169,7 @@ def test_benchmark_report_calculates_accuracy_blank_false_positive_and_confidenc
         def readtext(self, image, detail=0):
             return next(outputs)
 
-    monkeypatch.setitem(
-        sys.modules, "easyocr", types.SimpleNamespace(Reader=FakeReader)
-    )
+    monkeypatch.setitem(sys.modules, "easyocr", types.SimpleNamespace(Reader=FakeReader))
 
     report = run_benchmark(
         Namespace(
@@ -222,9 +217,7 @@ def test_benchmark_field_allowlist_passes_field_specific_easyocr_allowlists(
         Image.new("RGB", (8, 8), "white").save(fixture_dir / name)
     fixture_csv = fixture_dir / "ground_truth.csv"
     fixture_csv.write_text(
-        "crop_path,field,expected_text\n"
-        "date.png,date,2026/05/08\n"
-        "rate.png,rate,3.500\n",
+        "crop_path,field,expected_text\ndate.png,date,2026/05/08\nrate.png,rate,3.500\n",
         encoding="utf-8",
     )
     outputs = iter([["2026-05-08"], ["3.5"]])
@@ -239,9 +232,7 @@ def test_benchmark_field_allowlist_passes_field_specific_easyocr_allowlists(
             allowlist_calls.append(allowlist)
             return next(outputs)
 
-    monkeypatch.setitem(
-        sys.modules, "easyocr", types.SimpleNamespace(Reader=FakeReader)
-    )
+    monkeypatch.setitem(sys.modules, "easyocr", types.SimpleNamespace(Reader=FakeReader))
 
     report = run_benchmark(
         Namespace(
@@ -273,8 +264,7 @@ def test_benchmark_uses_selected_ocr_engine(tmp_path, monkeypatch):
     Image.new("RGB", (8, 8), "white").save(fixture_dir / "date.png")
     fixture_csv = fixture_dir / "ground_truth.csv"
     fixture_csv.write_text(
-        "crop_path,field,expected_text\n"
-        "date.png,date,2026/05/13\n",
+        "crop_path,field,expected_text\ndate.png,date,2026/05/13\n",
         encoding="utf-8",
     )
     calls = []
@@ -321,9 +311,7 @@ def test_benchmark_uses_paddle_pipeline_reader_for_rate_fields(
         Image.new("RGB", (8, 8), "white").save(fixture_dir / name)
     fixture_csv = fixture_dir / "ground_truth.csv"
     fixture_csv.write_text(
-        "crop_path,field,expected_text\n"
-        "date.png,date,2026/05/13\n"
-        "rate.png,rate,6.820\n",
+        "crop_path,field,expected_text\ndate.png,date,2026/05/13\nrate.png,rate,6.820\n",
         encoding="utf-8",
     )
     crop_calls = []

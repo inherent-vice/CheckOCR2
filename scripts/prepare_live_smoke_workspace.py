@@ -80,9 +80,7 @@ def prepare_live_smoke_workspace(
     smoke_input_path = output_dir / input_name
     manifest_path = output_dir / manifest_name
     existing_outputs = [
-        str(path)
-        for path in (smoke_input_path, manifest_path)
-        if path.exists() and not overwrite
+        str(path) for path in (smoke_input_path, manifest_path) if path.exists() and not overwrite
     ]
     if existing_outputs:
         raise FileExistsError("live smoke output already exists: " + ", ".join(existing_outputs))
@@ -143,7 +141,9 @@ def validate_workspace_target(
         (root / ".analysis_tmp").resolve(),
         Path(tempfile.gettempdir()).resolve(),
     ]
-    if any(output_dir == allowed or is_relative_to(output_dir, allowed) for allowed in allowed_roots):
+    if any(
+        output_dir == allowed or is_relative_to(output_dir, allowed) for allowed in allowed_roots
+    ):
         return
     if not allow_unsafe_output:
         raise ValueError(

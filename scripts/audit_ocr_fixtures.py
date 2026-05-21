@@ -101,9 +101,7 @@ def audit_fixtures(
         notes = str(case.get("notes", "") or "").lower()
         for marker in DRAFT_NOTE_MARKERS:
             if marker in notes:
-                report["errors"].append(
-                    f"draft fixture marker for {crop_path_value}: {marker}"
-                )
+                report["errors"].append(f"draft fixture marker for {crop_path_value}: {marker}")
 
         try:
             crop_path = resolve_crop_path(fixture_dir, crop_path_value)
@@ -137,9 +135,7 @@ def audit_fixtures(
         widths.append(width)
         heights.append(height)
 
-    report["field_counts"] = {
-        field: field_counts[field] for field in sorted(field_counts)
-    }
+    report["field_counts"] = {field: field_counts[field] for field in sorted(field_counts)}
     if widths and heights:
         report["image_size"] = {
             "min_width": min(widths),
@@ -155,9 +151,7 @@ def audit_fixtures(
     for field, minimum in minimums.items():
         count = field_counts.get(field, 0)
         if count < minimum:
-            report["errors"].append(
-                f"minimum {field} cases not met: {count} < {minimum}"
-            )
+            report["errors"].append(f"minimum {field} cases not met: {count} < {minimum}")
 
     return finalize_report(report)
 

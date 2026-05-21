@@ -136,9 +136,7 @@ def test_load_last_settings_uses_defaults_when_no_current_settings():
     assert app.applied_settings == []
     assert app.input_excel_path.get() == "old.xlsx"
     assert app.output_folder_path.get() == "old_out"
-    assert (
-        app.settings_manager.data["advanced"] == app.settings_manager.default_advanced
-    )
+    assert app.settings_manager.data["advanced"] == app.settings_manager.default_advanced
     assert app.preset_updates == 1
     assert app.theme_manager.changed_themes == ["modern_dark"]
     assert app.logger.infos == ["저장된 현재 설정이 없습니다. 기본값을 사용합니다."]
@@ -175,9 +173,7 @@ def test_quick_save_settings_reports_save_errors(monkeypatch):
     app = make_app()
     app.settings_manager.save_error = OSError("locked")
     messagebox_errors = []
-    monkeypatch.setattr(
-        settings_actions, "build_current_settings", lambda received_app: {"x": 1}
-    )
+    monkeypatch.setattr(settings_actions, "build_current_settings", lambda received_app: {"x": 1})
     monkeypatch.setattr(
         settings_actions.messagebox,
         "showerror",
@@ -210,9 +206,7 @@ def test_reset_advanced_settings_and_ui_resets_when_confirmed(monkeypatch):
         return False
 
     monkeypatch.setattr(settings_actions.messagebox, "askyesno", askyesno)
-    monkeypatch.setattr(
-        app.settings_manager, "reset_advanced_settings", reset_advanced_settings
-    )
+    monkeypatch.setattr(app.settings_manager, "reset_advanced_settings", reset_advanced_settings)
     monkeypatch.setattr(app.settings_manager, "get_advanced", get_advanced)
     monkeypatch.setattr(
         settings_actions.messagebox,
@@ -238,9 +232,7 @@ def test_reset_advanced_settings_and_ui_resets_when_confirmed(monkeypatch):
 
 def test_reset_advanced_settings_and_ui_does_nothing_when_cancelled(monkeypatch):
     app = make_app()
-    monkeypatch.setattr(
-        settings_actions.messagebox, "askyesno", lambda title, message: False
-    )
+    monkeypatch.setattr(settings_actions.messagebox, "askyesno", lambda title, message: False)
 
     settings_actions.reset_advanced_settings_and_ui(app)
 
@@ -249,9 +241,7 @@ def test_reset_advanced_settings_and_ui_does_nothing_when_cancelled(monkeypatch)
     assert app.logger.infos == []
 
 
-def test_legacy_app_settings_actions_delegate_to_extracted_helpers(
-    ocr_module, monkeypatch
-):
+def test_legacy_app_settings_actions_delegate_to_extracted_helpers(ocr_module, monkeypatch):
     app = make_legacy_app(ocr_module)
     calls = []
 

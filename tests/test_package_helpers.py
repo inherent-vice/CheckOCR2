@@ -63,13 +63,22 @@ def test_ocr_row_from_dict_accepts_read_only_mapping():
 
 
 def test_path_helpers_preserve_windows_unc_behavior():
-    assert clean_folder_path(r"\server\share\folder", platform_name="Windows") == r"\\server\share\folder"
-    assert clean_folder_path("//server/share/folder", platform_name="Windows") == r"\\server\share\folder"
+    assert (
+        clean_folder_path(r"\server\share\folder", platform_name="Windows")
+        == r"\\server\share\folder"
+    )
+    assert (
+        clean_folder_path("//server/share/folder", platform_name="Windows")
+        == r"\\server\share\folder"
+    )
     local_path = clean_folder_path(r"C:\Temp\CheckOCR2", platform_name="Windows").replace("\\", "/")
     assert local_path.endswith("C:/Temp/CheckOCR2")
     assert clean_folder_path(None, default="fallback") == "fallback"
     assert sanitize_filename('A/B:C*D?"E<>|') == "A_B_C_D__E___"
-    assert updated_workbook_path("out", r"C:\input\source.xlsx").as_posix() == "out/source_updated.xlsx"
+    assert (
+        updated_workbook_path("out", r"C:\input\source.xlsx").as_posix()
+        == "out/source_updated.xlsx"
+    )
 
 
 def test_image_helpers_upscale_and_validate_regions():
@@ -95,9 +104,7 @@ def test_upscale_image_source_reports_sizes_and_upscaled_flag(tmp_path):
     image.save(image_path)
 
     disabled = upscale_image_source(image, enabled=False, factor=3)
-    from_path = upscale_image_source(
-        str(image_path), enabled=True, factor=2, method="NEAREST"
-    )
+    from_path = upscale_image_source(str(image_path), enabled=True, factor=2, method="NEAREST")
 
     assert disabled.image is image
     assert disabled.original_size == (10, 6)
@@ -137,15 +144,15 @@ def test_cleanup_temp_ocr_image_ignores_non_temp_paths_and_detail_saves(tmp_path
     detail_path.write_text("date", encoding="utf-8")
     other_path.write_text("other", encoding="utf-8")
 
-    assert cleanup_temp_ocr_image(
-        str(detail_path), save_details=True, field_name="날짜"
-    ).log_event is None
-    assert cleanup_temp_ocr_image(
-        str(other_path), save_details=False, field_name="날짜"
-    ).log_event is None
-    assert cleanup_temp_ocr_image(
-        object(), save_details=False, field_name="날짜"
-    ).log_event is None
+    assert (
+        cleanup_temp_ocr_image(str(detail_path), save_details=True, field_name="날짜").log_event
+        is None
+    )
+    assert (
+        cleanup_temp_ocr_image(str(other_path), save_details=False, field_name="날짜").log_event
+        is None
+    )
+    assert cleanup_temp_ocr_image(object(), save_details=False, field_name="날짜").log_event is None
     assert detail_path.exists()
     assert other_path.exists()
 

@@ -61,7 +61,9 @@ def record_row_reports(
 
     metadata_by_index = row_metadata_by_index or {}
     report["rows"] = [
-        _row_report(index, row, row_timing_by_index.get(index, {}), metadata_by_index.get(index, {}))
+        _row_report(
+            index, row, row_timing_by_index.get(index, {}), metadata_by_index.get(index, {})
+        )
         for index, row in enumerate(rows)
     ]
 
@@ -86,8 +88,12 @@ def finalize_run_report(
             "processed_count": processed_count,
             "total_items": total_items,
             "stopped": stopped,
-            "blank_date_count": sum(1 for row in rows if not str(row.get(DATE_COL, "") or "").strip()),
-            "blank_rate_count": sum(1 for row in rows if not str(row.get(RATE_COL, "") or "").strip()),
+            "blank_date_count": sum(
+                1 for row in rows if not str(row.get(DATE_COL, "") or "").strip()
+            ),
+            "blank_rate_count": sum(
+                1 for row in rows if not str(row.get(RATE_COL, "") or "").strip()
+            ),
             "status_counts": dict(Counter(str(row.get(STATUS_COL, "") or "") for row in rows)),
         }
     )
@@ -157,8 +163,7 @@ def _row_report(
     if metadata.get("ocr_fallback"):
         fallback = dict(metadata["ocr_fallback"])
         total_count = sum(
-            int(fallback.get(key, 0) or 0)
-            for key in ("date_fallback_count", "rate_fallback_count")
+            int(fallback.get(key, 0) or 0) for key in ("date_fallback_count", "rate_fallback_count")
         )
         fallback["total_count"] = total_count
         report["ocr_fallback"] = fallback
