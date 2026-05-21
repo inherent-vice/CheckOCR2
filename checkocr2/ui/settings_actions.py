@@ -25,9 +25,7 @@ def load_last_settings(app: Any) -> None:
                 app.settings_manager._get_default_advanced_settings()
             )
         app.update_preset_combo()
-        app.theme_manager.change_theme(
-            app.settings_manager.get_advanced("ui_theme", "modern_blue")
-        )
+        app.theme_manager.change_theme(app.settings_manager.get_advanced("ui_theme", "modern_blue"))
     except (OSError, SettingsError, tk.TclError, TypeError, ValueError) as exc:
         app.logger.error(f"설정 불러오기 실패: {exc}")
 

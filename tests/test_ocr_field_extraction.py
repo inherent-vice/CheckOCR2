@@ -46,7 +46,8 @@ def test_extract_ocr_field_text_records_confidence_timing_and_logs():
         get_min_confidence=lambda _field_key: 0.8,
         is_stopped=lambda: False,
         emit_log=lambda message, level: events.append((message, level)),
-        analyze_text=lambda text, field_name: analyze_calls.append((text, field_name)) or "2026/05/08",
+        analyze_text=lambda text, field_name: analyze_calls.append((text, field_name))
+        or "2026/05/08",
         apply_upscaling=lambda image, *_args: image,
         logger=SimpleNamespace(exception=lambda _message: None),
         timer=timer,

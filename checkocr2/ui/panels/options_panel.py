@@ -8,13 +8,11 @@ from typing import Protocol
 
 
 class ThemeManagerLike(Protocol):
-    def register_widget(self, widget: object, style_config: dict[str, object]) -> None:
-        ...
+    def register_widget(self, widget: object, style_config: dict[str, object]) -> None: ...
 
 
 class SettingsManagerLike(Protocol):
-    def get_advanced(self, key: str, default: object = None) -> object:
-        ...
+    def get_advanced(self, key: str, default: object = None) -> object: ...
 
 
 class OptionsPanelHost(Protocol):
@@ -36,14 +34,11 @@ class OptionsPanelHost(Protocol):
         parent: object,
         title: str,
         fill_parent: bool = False,
-    ) -> object:
-        ...
+    ) -> object: ...
 
-    def save_advanced_ui_to_settings(self) -> None:
-        ...
+    def save_advanced_ui_to_settings(self) -> None: ...
 
-    def on_upscaling_toggle(self) -> None:
-        ...
+    def on_upscaling_toggle(self) -> None: ...
 
 
 CHECKBOX_STYLE = {

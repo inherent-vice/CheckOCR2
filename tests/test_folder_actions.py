@@ -72,9 +72,7 @@ def test_browse_input_excel_sets_input_output_and_logs_parent_folder():
 
     folder_actions.browse_input_excel(app, askopenfilename=askopenfilename)
 
-    assert calls == [
-        {"title": "엑셀 파일 선택", "filetypes": [("Excel files", "*.xlsx;*.xls")]}
-    ]
+    assert calls == [{"title": "엑셀 파일 선택", "filetypes": [("Excel files", "*.xlsx;*.xls")]}]
     assert app.input_excel_path.get() == r"C:\input\source.xlsx"
     assert app.output_folder_path.get() == "C:/input"
     assert ("info", r"Excel 파일 선택됨: C:\input\source.xlsx") in app.logger.entries

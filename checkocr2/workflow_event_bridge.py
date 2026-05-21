@@ -31,7 +31,10 @@ class WorkflowEventBridge:
         if grid_update.update_type == "processing":
             self.row_started_by_index[row_index] = self.now()
             self.data_manager.current_processing_index = row_index
-        elif grid_update.update_type in {"complete", "error"} and row_index in self.row_started_by_index:
+        elif (
+            grid_update.update_type in {"complete", "error"}
+            and row_index in self.row_started_by_index
+        ):
             self.row_timing_by_index.setdefault(row_index, {})["row_total_ms"] = self.elapsed_ms(
                 self.row_started_by_index[row_index]
             )

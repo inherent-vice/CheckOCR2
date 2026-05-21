@@ -97,13 +97,15 @@ def test_grid_row_values_and_tags_preserve_treeview_contract():
     }
 
     assert grid_row_values(row) == ("A001", "Alpha", "2026/05/11", "3.500", STATUS_WAITING)
-    assert grid_row_tags(row, row_index=0, current_processing_index=0, is_running=True) == ("processing",)
-    assert grid_row_tags({STATUS_COL: STATUS_DONE}, row_index=0, current_processing_index=0, is_running=True) == (
-        "completed",
+    assert grid_row_tags(row, row_index=0, current_processing_index=0, is_running=True) == (
+        "processing",
     )
-    assert grid_row_tags({STATUS_COL: "금리 없음"}, row_index=0, current_processing_index=0, is_running=True) == (
-        "error",
-    )
+    assert grid_row_tags(
+        {STATUS_COL: STATUS_DONE}, row_index=0, current_processing_index=0, is_running=True
+    ) == ("completed",)
+    assert grid_row_tags(
+        {STATUS_COL: "금리 없음"}, row_index=0, current_processing_index=0, is_running=True
+    ) == ("error",)
     assert grid_row_tags(row, row_index=1, current_processing_index=0, is_running=True) == ()
 
     with pytest.raises(KeyError):
@@ -130,7 +132,9 @@ def test_apply_grid_update_preserves_legacy_tuple_behavior():
     assert error == GridUpdateResult(row_index=0, should_refresh=True, should_scroll=False)
     assert rows[0][STATUS_COL] == STATUS_ERROR_PROCESSING
 
-    assert apply_grid_update(rows, parse_legacy_grid_update(("processing", 99))) == GridUpdateResult()
+    assert (
+        apply_grid_update(rows, parse_legacy_grid_update(("processing", 99))) == GridUpdateResult()
+    )
 
     with pytest.raises(ValueError, match="requires update type"):
         parse_legacy_grid_update(("processing",))
@@ -143,7 +147,9 @@ def test_excel_io_loads_and_exports_grid_rows(tmp_path):
     rows, missing = load_grid_rows(source)
 
     assert missing == []
-    assert rows == [{CODE_COL: "A001", NAME_COL: "Alpha", DATE_COL: "", RATE_COL: "", STATUS_COL: "대기 중"}]
+    assert rows == [
+        {CODE_COL: "A001", NAME_COL: "Alpha", DATE_COL: "", RATE_COL: "", STATUS_COL: "대기 중"}
+    ]
 
     rows[0][DATE_COL] = "2026/05/08"
     rows[0][RATE_COL] = "3.5000"
@@ -153,7 +159,13 @@ def test_excel_io_loads_and_exports_grid_rows(tmp_path):
 
     workbook = load_workbook(output, data_only=True)
     worksheet = workbook["OCR_Results"]
-    assert [cell.value for cell in worksheet[1]] == [CODE_COL, NAME_COL, DATE_COL, RATE_COL, STATUS_COL]
+    assert [cell.value for cell in worksheet[1]] == [
+        CODE_COL,
+        NAME_COL,
+        DATE_COL,
+        RATE_COL,
+        STATUS_COL,
+    ]
     assert worksheet.cell(row=2, column=1).value == "A001"
     assert worksheet.cell(row=2, column=3).value.strftime("%Y/%m/%d") == "2026/05/08"
     assert worksheet.cell(row=2, column=3).number_format == "yyyy/mm/dd"
@@ -163,7 +175,13 @@ def test_excel_io_loads_and_exports_grid_rows(tmp_path):
 
 def test_excel_io_uses_configured_rate_decimal_places(tmp_path):
     rows = [
-        {CODE_COL: "A001", NAME_COL: "Alpha", DATE_COL: "", RATE_COL: "3.5", STATUS_COL: STATUS_DONE},
+        {
+            CODE_COL: "A001",
+            NAME_COL: "Alpha",
+            DATE_COL: "",
+            RATE_COL: "3.5",
+            STATUS_COL: STATUS_DONE,
+        },
     ]
 
     output = export_grid_rows(rows, tmp_path / "out.xlsx", rate_decimal_places=2)

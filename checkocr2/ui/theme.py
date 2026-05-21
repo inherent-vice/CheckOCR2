@@ -107,7 +107,9 @@ class ThemeManager:
         }
 
         saved_theme_key = self.settings_manager.get_advanced("ui_theme", "modern_blue")
-        self.current_theme_key = saved_theme_key if saved_theme_key in self.available_themes else "modern_blue"
+        self.current_theme_key = (
+            saved_theme_key if saved_theme_key in self.available_themes else "modern_blue"
+        )
         self.colors = self.available_themes[self.current_theme_key].copy()
         self.themed_widgets: dict[Any, dict[str, Any]] = {}
 
@@ -208,7 +210,11 @@ class ThemeManager:
         )
         style.map("TCombobox", fieldbackground=[("readonly", self.get_color("white"))])
 
-        if hasattr(self.root_app, "log_text_widget") and self.root_app.log_text_widget and self.root_app.log_text_widget.winfo_exists():
+        if (
+            hasattr(self.root_app, "log_text_widget")
+            and self.root_app.log_text_widget
+            and self.root_app.log_text_widget.winfo_exists()
+        ):
             log_widget = self.root_app.log_text_widget
             log_widget.tag_configure("INFO", foreground=self.get_color("primary"))
             log_widget.tag_configure("WARNING", foreground=self.get_color("warning"))

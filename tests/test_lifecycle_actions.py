@@ -84,9 +84,7 @@ def test_quit_app_warns_when_worker_remains_alive():
     assert app.work_controller.stop_count == 1
     assert worker.join_calls == [2]
     assert app.destroy_count == 1
-    assert app.logger.warning_messages == [
-        "작업 스레드가 종료 시간 내에 응답하지 않았습니다."
-    ]
+    assert app.logger.warning_messages == ["작업 스레드가 종료 시간 내에 응답하지 않았습니다."]
 
 
 def test_quit_app_logs_join_errors_and_still_destroys():

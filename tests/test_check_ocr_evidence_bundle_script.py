@@ -210,10 +210,7 @@ def test_check_evidence_bundle_warns_on_exploratory_matrix_regressions():
 
     assert report["accepted"] is True
     assert any("failed accuracy_not_regressed" in warning for warning in report["warnings"])
-    assert any(
-        "field rate failed blank_not_increased" in warning
-        for warning in report["warnings"]
-    )
+    assert any("field rate failed blank_not_increased" in warning for warning in report["warnings"])
 
 
 def test_check_evidence_bundle_can_require_no_matrix_regressions():

@@ -47,10 +47,7 @@ def test_prepare_fixtures_writes_review_required_draft_csv_and_copies_crops(tmp_
     )
     assert audit["status"] == "not_ready"
     assert "blank expected_text for 0001_A001_date.png" in audit["errors"]
-    assert (
-        "draft fixture marker for 0001_A001_date.png: review_required"
-        in audit["errors"]
-    )
+    assert "draft fixture marker for 0001_A001_date.png: review_required" in audit["errors"]
 
 
 def test_prepare_fixtures_can_prefill_expected_values_from_run_report(tmp_path):
@@ -93,13 +90,9 @@ def test_prepare_fixtures_can_prefill_expected_values_from_run_report(tmp_path):
         min_by_field={"date": 1, "rate": 1},
     )
     assert audit["status"] == "not_ready"
+    assert "draft fixture marker for 0001_A001_date.png: review_required" in audit["errors"]
     assert (
-        "draft fixture marker for 0001_A001_date.png: review_required"
-        in audit["errors"]
-    )
-    assert (
-        "draft fixture marker for 0001_A001_date.png: expected_from_run_report"
-        in audit["errors"]
+        "draft fixture marker for 0001_A001_date.png: expected_from_run_report" in audit["errors"]
     )
 
 
@@ -163,9 +156,7 @@ def test_prepare_fixtures_rejects_csv_name_paths_and_unsafe_repo_output(tmp_path
         )
 
     with pytest.raises(ValueError, match="output_dir must be under"):
-        prepare_fixtures(
-            source_dir=source_dir, output_dir=Path("docs").resolve(), dry_run=True
-        )
+        prepare_fixtures(source_dir=source_dir, output_dir=Path("docs").resolve(), dry_run=True)
 
     with pytest.raises(ValueError, match="output_dir must be under"):
         prepare_fixtures(
@@ -183,9 +174,7 @@ def test_prepare_fixtures_dry_run_does_not_write_files(tmp_path):
     write_crop(source_dir / "A001_date.png")
     output_dir = tmp_path / "fixtures"
 
-    summary = prepare_fixtures(
-        source_dir=source_dir, output_dir=output_dir, dry_run=True
-    )
+    summary = prepare_fixtures(source_dir=source_dir, output_dir=output_dir, dry_run=True)
 
     assert summary["dry_run"] is True
     assert summary["total_cases"] == 1

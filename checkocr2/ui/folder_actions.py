@@ -257,9 +257,7 @@ def _prepare_unc_output_folder(
                 makedirs(cleaned_path_windows, exist_ok=True)
                 app.logger.info(f"UNC 네트워크 폴더 생성됨: {cleaned_path_windows}")
             else:
-                app.logger.warning(
-                    f"네트워크 서버에 접근할 수 없습니다: {server_share}"
-                )
+                app.logger.warning(f"네트워크 서버에 접근할 수 없습니다: {server_share}")
                 showwarning(
                     "네트워크 오류",
                     f"네트워크 서버에 접근할 수 없습니다.\n\n"

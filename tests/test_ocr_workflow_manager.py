@@ -184,9 +184,7 @@ def test_date_and_rate_analysis_wrappers_emit_legacy_logs(
         result = analyze(raw_text, field_name)
 
     assert result == expected_value
-    assert list(events.queue) == [
-        ("log", message, level) for message, level in expected_log_events
-    ]
+    assert list(events.queue) == [("log", message, level) for message, level in expected_log_events]
 
 
 def test_image_upscaling_resizes_pil_images_without_ocr(ocr_module):
@@ -242,9 +240,7 @@ def test_image_upscaling_accepts_path_input_and_logs_when_resized(
 
     assert disabled.size == (8, 5)
     assert resized.size == (16, 10)
-    assert list(events.queue) == [
-        ("log", "이미지 업스케일링 완료: 8x5 → 16x10 (UNKNOWN)", "DEBUG")
-    ]
+    assert list(events.queue) == [("log", "이미지 업스케일링 완료: 8x5 → 16x10 (UNKNOWN)", "DEBUG")]
 
 
 def test_image_upscaling_path_load_failure_keeps_legacy_reraise_after_warning(
@@ -323,7 +319,10 @@ def test_extract_text_rejects_detail_one_below_confidence_threshold(ocr_module):
 
     assert result == ""
     assert manager._last_ocr_confidences == {"date_confidence": 0.5}
-    assert any(event[0] == "log" and "confidence below threshold" in event[1] for event in list(events.queue))
+    assert any(
+        event[0] == "log" and "confidence below threshold" in event[1]
+        for event in list(events.queue)
+    )
 
 
 def test_extract_text_handles_ocr_engine_errors_as_blank_field(ocr_module):
@@ -488,7 +487,10 @@ def test_extract_text_preserves_workflow_module_alias_injection(
     assert ("extract", ["reader-result"], 1) in calls
     assert ("accept", 0.4, 0.8) in calls
     assert ("normalize", 0.8) in calls
-    assert any(event[0] == "log" and "confidence below threshold" in event[1] for event in list(events.queue))
+    assert any(
+        event[0] == "log" and "confidence below threshold" in event[1]
+        for event in list(events.queue)
+    )
 
 
 def test_extract_text_uses_temp_cleanup_helper_for_string_sources(
@@ -890,9 +892,17 @@ def test_stopped_workflow_report_uses_final_stopped_status(ocr_module, monkeypat
     assert report["rows"][0]["status"] == STATUS_STOPPED
 
 
-def test_finalize_export_report_records_failure_when_old_output_exists(ocr_module, monkeypatch, tmp_path):
+def test_finalize_export_report_records_failure_when_old_output_exists(
+    ocr_module, monkeypatch, tmp_path
+):
     rows = [
-        {CODE_COL: "A001", NAME_COL: "Alpha", DATE_COL: "2026/05/08", RATE_COL: "3.500", STATUS_COL: STATUS_DONE}
+        {
+            CODE_COL: "A001",
+            NAME_COL: "Alpha",
+            DATE_COL: "2026/05/08",
+            RATE_COL: "3.500",
+            STATUS_COL: STATUS_DONE,
+        }
     ]
     manager, _events = make_workflow_manager(ocr_module)
     manager.data_manager.excel_data = rows
@@ -925,8 +935,12 @@ def test_finalize_export_report_records_failure_when_old_output_exists(ocr_modul
         raise PermissionError("locked workbook")
 
     monkeypatch.setattr(data_manager_module, "export_grid_rows", fail_export_grid_rows)
-    monkeypatch.setattr(ocr_module.messagebox, "showerror", lambda title, message: errors.append((title, message)))
-    monkeypatch.setattr(ocr_module.messagebox, "showinfo", lambda title, message: infos.append((title, message)))
+    monkeypatch.setattr(
+        ocr_module.messagebox, "showerror", lambda title, message: errors.append((title, message))
+    )
+    monkeypatch.setattr(
+        ocr_module.messagebox, "showinfo", lambda title, message: infos.append((title, message))
+    )
 
     ocr_module.CheckCaptureOCRApp._finalize_export_and_complete(
         dummy_app,

@@ -160,7 +160,9 @@ def test_create_grid_panel_builds_tree_controls_and_status(monkeypatch):
     assert app.grid_tree.kwargs["columns"] == ("종목코드", "종목명", "날짜", "금리", "상태")
     assert app.grid_tree.kwargs["show"] == "headings"
     assert app.grid_tree.kwargs["style"] == "Treeview"
-    assert [column for column, _kwargs in app.grid_tree.headings] == list(app.grid_tree.kwargs["columns"])
+    assert [column for column, _kwargs in app.grid_tree.headings] == list(
+        app.grid_tree.kwargs["columns"]
+    )
     assert app.grid_tree.columns[0] == (
         "종목코드",
         {"width": 95, "anchor": "center", "minwidth": 75, "stretch": True},

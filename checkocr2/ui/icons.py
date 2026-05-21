@@ -42,10 +42,7 @@ def build_png_icon_photos(
         resample_filter = Image.Resampling.LANCZOS
 
     pil_image = image_open(png_path)
-    return [
-        photo_factory(pil_image.resize((size, size), resample_filter))
-        for size in icon_sizes
-    ]
+    return [photo_factory(pil_image.resize((size, size), resample_filter)) for size in icon_sizes]
 
 
 def apply_application_icon(
@@ -73,13 +70,9 @@ def apply_application_icon(
                 window._icon_photos = photo_images
                 if photo_images:
                     window.iconphoto(True, *photo_images)
-                    print_func(
-                        f"PNG 아이콘 설정 완료: {png_path} ({len(photo_images)}개 크기)"
-                    )
+                    print_func(f"PNG 아이콘 설정 완료: {png_path} ({len(photo_images)}개 크기)")
             except ImportError:
-                print_func(
-                    "PIL 라이브러리를 찾을 수 없어 PNG 아이콘 설정을 건너뜁니다."
-                )
+                print_func("PIL 라이브러리를 찾을 수 없어 PNG 아이콘 설정을 건너뜁니다.")
             except (OSError, tk.TclError) as exc:
                 print_func(f"PNG 아이콘 설정 중 오류: {exc}")
 

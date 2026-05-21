@@ -60,12 +60,12 @@ class OCRWorkflowManager:
         show_export_error: Callable[..., object] | None = None,
         show_export_info: Callable[..., object] | None = None,
     ):
-        self.app = app_ref # CheckCaptureOCRApp 참조
+        self.app = app_ref  # CheckCaptureOCRApp 참조
         self.logger = logger
         self.message_queue = message_queue
         self.work_controller = work_controller
         self.settings_manager = settings_manager
-        self.data_manager = data_manager # DataManager 인스턴스
+        self.data_manager = data_manager  # DataManager 인스턴스
         self.show_export_error = show_export_error
         self.show_export_info = show_export_info
         self.ocr_reader = None
@@ -93,7 +93,9 @@ class OCRWorkflowManager:
         """OCR 워크플로우 실행 (그리드 데이터 기반) - 스레드에서 호출됨"""
         try:
             if not self.ocr_reader:
-                self.message_queue.put(("error_messagebox", "오류", "OCR 엔진이 초기화되지 않았습니다."))
+                self.message_queue.put(
+                    ("error_messagebox", "오류", "OCR 엔진이 초기화되지 않았습니다.")
+                )
                 self.message_queue.put(("stopped", None))
                 return
 
@@ -115,7 +117,7 @@ class OCRWorkflowManager:
                 input_excel_file=input_excel_file,
                 rows=self.data_manager.excel_data,
                 save_detail_images=save_detail_images_bool,
-                skip_kbp_code=self.settings_manager.get_advanced('skip_kbp_code', True),
+                skip_kbp_code=self.settings_manager.get_advanced("skip_kbp_code", True),
                 message_queue=self.message_queue,
                 data_manager=self.data_manager,
                 work_controller=self.work_controller,
@@ -146,7 +148,7 @@ class OCRWorkflowManager:
                     flush_report=self._flush_current_run_report,
                 )
             if not self.work_controller.is_stopped:
-                 self.work_controller.stop_work() # is_stopped 플래그 설정 및 stop_event 설정
+                self.work_controller.stop_work()  # is_stopped 플래그 설정 및 stop_event 설정
             # 예외 발생 후에도 stopped 메시지를 보내 UI 상태를 중단됨으로 변경
             self.message_queue.put(("stopped", None))
 
@@ -161,14 +163,18 @@ class OCRWorkflowManager:
             report_path = write_run_report(self._current_run_report, self._current_run_report_path)
             self.message_queue.put(("log", f"OCR run report saved: {report_path}", "INFO"))
         except (OSError, TypeError, ValueError) as report_error:
-            self.message_queue.put(("log", f"OCR run report save failed: {report_error}", "WARNING"))
+            self.message_queue.put(
+                ("log", f"OCR run report save failed: {report_error}", "WARNING")
+            )
             self.logger.exception("OCR run report save failed")
 
     @staticmethod
     def _elapsed_ms(started_at):
         return round((perf_counter() - started_at) * 1000, 3)
 
-    def _capture_screenshots_internal(self, stock_code, save_folder, coords, paste_d, load_d, save_details):
+    def _capture_screenshots_internal(
+        self, stock_code, save_folder, coords, paste_d, load_d, save_details
+    ):
         result = capture_screenshots(
             stock_code,
             save_folder,
@@ -199,7 +205,9 @@ class OCRWorkflowManager:
             logger=self.logger,
         )
 
-    def _extract_text_with_ocr_attempts_internal(self, image_source, analysis_function, field_name, save_details):
+    def _extract_text_with_ocr_attempts_internal(
+        self, image_source, analysis_function, field_name, save_details
+    ):
         if self.work_controller.is_stopped:
             return ""
         field_key = "date" if "date" in getattr(analysis_function, "__name__", "") else "rate"
@@ -292,7 +300,9 @@ class OCRWorkflowManager:
             showinfo=getattr(self, "show_export_info", None),
         )
 
-    def _apply_image_upscaling(self, image_source, enable_upscaling, upscaling_factor, upscaling_method):
+    def _apply_image_upscaling(
+        self, image_source, enable_upscaling, upscaling_factor, upscaling_method
+    ):
         """
         이미지 업스케일링 적용 함수
 
@@ -315,12 +325,20 @@ class OCRWorkflowManager:
             original_width, original_height = result.original_size
             new_width, new_height = result.new_size
             if result.was_upscaled:
-                self.message_queue.put(("log", f"이미지 업스케일링 완료: {original_width}x{original_height} → {new_width}x{new_height} ({upscaling_method})", "DEBUG"))
+                self.message_queue.put(
+                    (
+                        "log",
+                        f"이미지 업스케일링 완료: {original_width}x{original_height} → {new_width}x{new_height} ({upscaling_method})",
+                        "DEBUG",
+                    )
+                )
 
             return result.image
 
         except (AttributeError, OSError, TypeError, ValueError) as e:
-            self.message_queue.put(("log", f"이미지 업스케일링 실패: {e}, 원본 이미지 사용", "WARNING"))
+            self.message_queue.put(
+                ("log", f"이미지 업스케일링 실패: {e}, 원본 이미지 사용", "WARNING")
+            )
             self.logger.exception("이미지 업스케일링 중 예외 발생")
             # 업스케일링 실패 시 원본 이미지 반환
             if isinstance(image_source, str):

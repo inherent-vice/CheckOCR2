@@ -80,7 +80,9 @@ def test_process_legacy_message_queue_dispatches_ui_events_in_order():
     ]:
         app.message_queue.put(event)
 
-    processed = process_legacy_message_queue(app, show_error=lambda title, msg: shown_errors.append((title, msg)))
+    processed = process_legacy_message_queue(
+        app, show_error=lambda title, msg: shown_errors.append((title, msg))
+    )
 
     assert processed == 9
     assert app.logger.logs == [(30, "started"), (20, "OCR 엔진 준비 완료")]

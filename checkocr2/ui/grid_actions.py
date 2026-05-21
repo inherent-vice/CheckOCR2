@@ -56,7 +56,9 @@ def delete_selected_rows(app: Any) -> None:
         messagebox.showwarning("경고", "삭제할 행을 선택해주세요.", parent=app)
         return
     indices_to_delete = [app.grid_tree.index(item) for item in selected_items]
-    if not messagebox.askyesno("확인", f"{len(selected_items)}개의 행을 삭제하시겠습니까?", parent=app):
+    if not messagebox.askyesno(
+        "확인", f"{len(selected_items)}개의 행을 삭제하시겠습니까?", parent=app
+    ):
         return
 
     app.data_manager.delete_rows_data(indices_to_delete)
@@ -125,7 +127,9 @@ def show_context_menu(app: Any, event: Any, *, menu_factory: Callable[..., Any] 
     context_menu.add_separator()
     context_menu.add_command(label="📋 선택 행 복사 (Ctrl+C)", command=app.copy_selected_rows_ui)
     context_menu.add_command(label="📈 선택 행 금리 복사", command=app.copy_selected_rates_ui)
-    context_menu.add_command(label="📝 클립보드에서 붙여넣기 (Ctrl+V)", command=app.paste_from_clipboard_ui)
+    context_menu.add_command(
+        label="📝 클립보드에서 붙여넣기 (Ctrl+V)", command=app.paste_from_clipboard_ui
+    )
     context_menu.add_separator()
     context_menu.add_command(label="🧹 전체 데이터 삭제", command=app.clear_all_data_ui)
     try:

@@ -79,7 +79,11 @@ def test_legacy_app_log_update_method_delegates(ocr_module, monkeypatch):
     app = object.__new__(ocr_module.CheckCaptureOCRApp)
     calls = []
 
-    monkeypatch.setattr(ocr_module, "append_log_text", lambda actual_app, message, level: calls.append((actual_app, message, level)))
+    monkeypatch.setattr(
+        ocr_module,
+        "append_log_text",
+        lambda actual_app, message, level: calls.append((actual_app, message, level)),
+    )
 
     app._update_log_text_widget("hello", "ERROR")
 

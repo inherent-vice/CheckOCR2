@@ -97,13 +97,21 @@ def test_area_overlay_constructor_wires_fullscreen_canvas_bindings_and_auto_clos
 
 
 def test_drag_and_point_overlay_constructors_bind_mouse_and_escape(fake_tk):
-    drag = overlays_module.DragCaptureOverlay(SimpleNamespace(_icon_photos=()), "success", FakeTheme())
-    point = overlays_module.PointCaptureOverlay(SimpleNamespace(_icon_photos=()), "danger", FakeTheme())
+    drag = overlays_module.DragCaptureOverlay(
+        SimpleNamespace(_icon_photos=()), "success", FakeTheme()
+    )
+    point = overlays_module.PointCaptureOverlay(
+        SimpleNamespace(_icon_photos=()), "danger", FakeTheme()
+    )
 
     drag_canvas, point_canvas = FakeCanvas.created
     assert drag.attributes_calls == [("-fullscreen", True), ("-topmost", True), ("-alpha", 0.3)]
     assert point.attributes_calls == [("-fullscreen", True), ("-topmost", True), ("-alpha", 0.3)]
-    assert [call[0] for call in drag_canvas.bind_calls] == ["<ButtonPress-1>", "<B1-Motion>", "<ButtonRelease-1>"]
+    assert [call[0] for call in drag_canvas.bind_calls] == [
+        "<ButtonPress-1>",
+        "<B1-Motion>",
+        "<ButtonRelease-1>",
+    ]
     assert [call[0] for call in point_canvas.bind_calls] == ["<ButtonPress-1>"]
     assert drag.bind_calls[0][0] == "<KeyPress-Escape>"
     assert point.bind_calls[0][0] == "<KeyPress-Escape>"

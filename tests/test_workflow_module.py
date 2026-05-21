@@ -106,7 +106,9 @@ def test_workflow_mixed_three_row_run_preserves_event_order_and_counts():
     ocr = FakeOcrAdapter({"A001": OcrResult("2026/05/08", "3.500")})
     runner = WorkflowRunner(automation, ocr)
 
-    result = runner.process_rows(rows, WorkflowOptions(output_dir="out", input_excel_path="source.xlsx"))
+    result = runner.process_rows(
+        rows, WorkflowOptions(output_dir="out", input_excel_path="source.xlsx")
+    )
 
     assert result.processed_count == 2
     assert result.total_items == 3

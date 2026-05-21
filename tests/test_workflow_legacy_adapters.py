@@ -13,7 +13,9 @@ def test_legacy_automation_adapter_records_capture_timing_and_returns_images():
     source_capture_timing = {"click_ms": 1.0, "capture_adapter_ms": 99.0}
 
     def capture_screenshots(stock_code, save_folder, coords, paste_delay, load_delay, save_details):
-        capture_calls.append((stock_code, save_folder, coords, paste_delay, load_delay, save_details))
+        capture_calls.append(
+            (stock_code, save_folder, coords, paste_delay, load_delay, save_details)
+        )
         return "date-image", "rate-image"
 
     adapter = LegacyAutomationAdapter(

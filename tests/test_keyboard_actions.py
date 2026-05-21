@@ -79,8 +79,14 @@ def test_legacy_app_keyboard_methods_delegate(ocr_module, monkeypatch):
     app = object.__new__(ocr_module.CheckCaptureOCRApp)
     calls = []
 
-    monkeypatch.setattr(ocr_module, "setup_keyboard_shortcuts", lambda actual_app: calls.append(("setup", actual_app)))
-    monkeypatch.setattr(ocr_module, "handle_f5_key_action", lambda actual_app: calls.append(("f5", actual_app)))
+    monkeypatch.setattr(
+        ocr_module,
+        "setup_keyboard_shortcuts",
+        lambda actual_app: calls.append(("setup", actual_app)),
+    )
+    monkeypatch.setattr(
+        ocr_module, "handle_f5_key_action", lambda actual_app: calls.append(("f5", actual_app))
+    )
 
     app._setup_keyboard_shortcuts()
     app.handle_f5_key()

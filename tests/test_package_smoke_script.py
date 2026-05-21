@@ -67,7 +67,8 @@ def write_metadata_for_exe(
     metadata = {
         "app_version": "6.1.0",
         "build_date": "2026-05-08T00:00:00+00:00",
-        "dependencies": dependencies or {
+        "dependencies": dependencies
+        or {
             "opencv-python-headless": "4.10.0.84",
         },
         "python_version": "3.12.6",
@@ -81,9 +82,7 @@ def write_metadata_for_exe(
     return metadata
 
 
-def write_dist_info_for_exe(
-    exe_path: Path, package_name: str, version: str = "4.10.0.84"
-) -> Path:
+def write_dist_info_for_exe(exe_path: Path, package_name: str, version: str = "4.10.0.84") -> Path:
     dist_dir_name = f"{package_name.replace('-', '_')}-{version}.dist-info"
     dist_info_path = exe_path.parent / "_internal" / dist_dir_name
     dist_info_path.mkdir(parents=True, exist_ok=True)
@@ -96,9 +95,7 @@ def write_dist_info_for_exe(
 
 def test_find_matching_window_filters_to_launched_process():
     windows = [
-        package_smoke.WindowInfo(
-            hwnd=1, pid=200, title="Check Capture OCR old instance"
-        ),
+        package_smoke.WindowInfo(hwnd=1, pid=200, title="Check Capture OCR old instance"),
         package_smoke.WindowInfo(hwnd=2, pid=100, title="Check Capture OCR V6.1"),
     ]
 
@@ -493,13 +490,8 @@ def test_run_package_smoke_rejects_contrib_opencv_distribution(tmp_path):
 
     assert exit_code == 1
     assert report["status"] == "metadata_dependency_mismatch"
-    assert (
-        "package contains forbidden distribution: opencv-contrib-python"
-        in report["error"]
-    )
-    assert report["packaged_dependency_audit"]["forbidden_present"] == [
-        "opencv-contrib-python"
-    ]
+    assert "package contains forbidden distribution: opencv-contrib-python" in report["error"]
+    assert report["packaged_dependency_audit"]["forbidden_present"] == ["opencv-contrib-python"]
 
 
 def test_run_package_smoke_allows_contrib_opencv_for_paddle_package(tmp_path):
@@ -616,10 +608,7 @@ def test_run_package_smoke_rejects_missing_headless_opencv_metadata(tmp_path):
 
     assert exit_code == 1
     assert report["status"] == "metadata_dependency_mismatch"
-    assert (
-        "metadata missing required dependency: opencv-python-headless"
-        in report["error"]
-    )
+    assert "metadata missing required dependency: opencv-python-headless" in report["error"]
 
 
 def test_run_package_smoke_rejects_gui_opencv_metadata(tmp_path):
@@ -761,9 +750,7 @@ def test_run_package_smoke_can_use_isolated_appdata(tmp_path):
     assert os.environ.get("APPDATA") == previous_appdata
 
 
-def test_run_package_smoke_reports_isolated_appdata_cleanup_failure(
-    tmp_path, monkeypatch
-):
+def test_run_package_smoke_reports_isolated_appdata_cleanup_failure(tmp_path, monkeypatch):
     exe_path = touch_exe(tmp_path)
     process = FakeProcess(pid=100)
     original_rmtree = package_smoke.shutil.rmtree
@@ -963,9 +950,7 @@ def test_run_package_smoke_preserves_existing_positional_api_shape(tmp_path):
         None,
         None,
         lambda _path: process,
-        lambda: [
-            package_smoke.WindowInfo(hwnd=10, pid=100, title="Check Capture OCR V6.1")
-        ],
+        lambda: [package_smoke.WindowInfo(hwnd=10, pid=100, title="Check Capture OCR V6.1")],
         lambda _seconds: None,
     )
 
@@ -1221,9 +1206,7 @@ def test_main_prints_json_status(monkeypatch, capsys, tmp_path):
 
     monkeypatch.setattr(package_smoke, "run_package_smoke", fake_run)
 
-    exit_code = package_smoke.main(
-        [str(exe_path), "--timeout", "1", "--poll-interval", "0.1"]
-    )
+    exit_code = package_smoke.main([str(exe_path), "--timeout", "1", "--poll-interval", "0.1"])
 
     assert exit_code == 0
     output = json.loads(capsys.readouterr().out)

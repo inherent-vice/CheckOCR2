@@ -68,16 +68,26 @@ def parse_csv_engines(value: str) -> list[str]:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--fixture-csv", type=Path, default=Path("tests/fixtures/ocr_crops/ground_truth.csv"))
-    parser.add_argument("--output-json", type=Path, default=Path(".analysis_tmp/ocr_benchmark_matrix.json"))
+    parser.add_argument(
+        "--fixture-csv", type=Path, default=Path("tests/fixtures/ocr_crops/ground_truth.csv")
+    )
+    parser.add_argument(
+        "--output-json", type=Path, default=Path(".analysis_tmp/ocr_benchmark_matrix.json")
+    )
     parser.add_argument("--allow-repo-output", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--allow-empty-fixture", action="store_true")
     parser.add_argument("--limit", type=int, default=0)
-    parser.add_argument("--engines", type=parse_csv_engines, default=parse_csv_engines(DEFAULT_ENGINES))
+    parser.add_argument(
+        "--engines", type=parse_csv_engines, default=parse_csv_engines(DEFAULT_ENGINES)
+    )
     parser.add_argument("--gpu", action="store_true")
-    parser.add_argument("--upscale-factors", type=parse_csv_floats, default=parse_csv_floats(DEFAULT_FACTORS))
-    parser.add_argument("--upscale-methods", type=parse_csv_strings, default=parse_csv_strings(DEFAULT_METHODS))
+    parser.add_argument(
+        "--upscale-factors", type=parse_csv_floats, default=parse_csv_floats(DEFAULT_FACTORS)
+    )
+    parser.add_argument(
+        "--upscale-methods", type=parse_csv_strings, default=parse_csv_strings(DEFAULT_METHODS)
+    )
     parser.add_argument("--details", type=parse_csv_ints, default=parse_csv_ints(DEFAULT_DETAILS))
     parser.add_argument(
         "--allowlist-modes",
@@ -91,8 +101,7 @@ def candidate_key(report: dict[str, Any]) -> str:
     settings = report.get("settings", {})
     engine_part = f"engine={settings.get('engine')};" if settings.get("engine") else ""
     return (
-        engine_part
-        + f"detail={settings.get('detail')};"
+        engine_part + f"detail={settings.get('detail')};"
         f"factor={settings.get('upscale_factor')};"
         f"method={settings.get('upscale_method')};"
         f"allowlist={settings.get('allowlist_mode')}"
@@ -156,8 +165,10 @@ def compare_field_summaries(
         comparisons[field] = {
             "coverage_unchanged": True,
             "accuracy_not_regressed": candidate["exact_accuracy"] >= baseline["exact_accuracy"],
-            "blank_not_increased": candidate_blank_error_count(candidate) <= candidate_blank_error_count(baseline),
-            "false_positive_not_increased": candidate["false_positive_count"] <= baseline["false_positive_count"],
+            "blank_not_increased": candidate_blank_error_count(candidate)
+            <= candidate_blank_error_count(baseline),
+            "false_positive_not_increased": candidate["false_positive_count"]
+            <= baseline["false_positive_count"],
             "p95_latency_not_increased": candidate["p95_latency_ms"] <= baseline["p95_latency_ms"],
         }
     return comparisons
@@ -194,8 +205,10 @@ def compare_to_baseline(candidate: dict[str, Any], baseline: dict[str, Any]) -> 
     return {
         "coverage_unchanged": coverage_unchanged,
         "accuracy_not_regressed": candidate["exact_accuracy"] >= baseline["exact_accuracy"],
-        "blank_not_increased": candidate_blank_error_count(candidate) <= candidate_blank_error_count(baseline),
-        "false_positive_not_increased": candidate["false_positive_count"] <= baseline["false_positive_count"],
+        "blank_not_increased": candidate_blank_error_count(candidate)
+        <= candidate_blank_error_count(baseline),
+        "false_positive_not_increased": candidate["false_positive_count"]
+        <= baseline["false_positive_count"],
         "p95_latency_not_increased": candidate["p95_latency_ms"] <= baseline["p95_latency_ms"],
         "field_comparisons": field_comparisons,
     }
@@ -279,7 +292,9 @@ def main(argv: list[str] | None = None) -> int:
             json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
         )
-        print(json.dumps({"status": "ok", "output_json": str(args.output_json)}, ensure_ascii=False))
+        print(
+            json.dumps({"status": "ok", "output_json": str(args.output_json)}, ensure_ascii=False)
+        )
         return 0
     except (FileNotFoundError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)

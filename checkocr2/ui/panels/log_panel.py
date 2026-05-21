@@ -8,8 +8,7 @@ from typing import Protocol
 
 
 class ThemeManagerLike(Protocol):
-    def register_widget(self, widget: object, style_config: dict[str, str]) -> None:
-        ...
+    def register_widget(self, widget: object, style_config: dict[str, str]) -> None: ...
 
 
 class LogPanelHost(Protocol):
@@ -20,12 +19,13 @@ class LogPanelHost(Protocol):
         parent: object,
         title: str,
         fill_parent: bool = False,
-    ) -> object:
-        ...
+    ) -> object: ...
 
 
 def create_log_panel(app: LogPanelHost, parent: object) -> tk.Text:
-    log_section_frame = app._create_section_frame_styled(parent, "📊 상태 및 로그", fill_parent=True)
+    log_section_frame = app._create_section_frame_styled(
+        parent, "📊 상태 및 로그", fill_parent=True
+    )
 
     log_text_frame = tk.Frame(log_section_frame)
     app.theme_manager.register_widget(log_text_frame, {"bg": "white"})

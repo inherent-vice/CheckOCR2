@@ -359,7 +359,11 @@ def test_legacy_app_context_menu_method_delegates(ocr_module, monkeypatch):
     event = object()
     calls = []
 
-    monkeypatch.setattr(ocr_module, "show_context_menu", lambda actual_app, actual_event: calls.append((actual_app, actual_event)))
+    monkeypatch.setattr(
+        ocr_module,
+        "show_context_menu",
+        lambda actual_app, actual_event: calls.append((actual_app, actual_event)),
+    )
 
     app.show_context_menu_ui(event)
 

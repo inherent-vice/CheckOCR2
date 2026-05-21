@@ -206,12 +206,16 @@ def check_run_report(
         return
     if report.get("execution_mode") == "real_data_replay":
         errors.append("run report is a real-data replay artifact, not a live GUI smoke")
-    if smoke_input is not None and normalize_path(report.get("input_excel_path")) != normalize_path(smoke_input):
+    if smoke_input is not None and normalize_path(report.get("input_excel_path")) != normalize_path(
+        smoke_input
+    ):
         errors.append(
             "run report input_excel_path mismatch: "
             f"{report.get('input_excel_path')} != {smoke_input}"
         )
-    if output_dir is not None and normalize_path(report.get("output_dir")) != normalize_path(output_dir):
+    if output_dir is not None and normalize_path(report.get("output_dir")) != normalize_path(
+        output_dir
+    ):
         errors.append(f"run report output_dir mismatch: {report.get('output_dir')} != {output_dir}")
 
     summary = report.get("summary")
@@ -220,9 +224,7 @@ def check_run_report(
         return
     processed_count = int_value(summary.get("processed_count"))
     if processed_count < min_processed:
-        errors.append(
-            f"run report processed_count too small: {processed_count} < {min_processed}"
-        )
+        errors.append(f"run report processed_count too small: {processed_count} < {min_processed}")
     if summary.get("stopped") is True:
         errors.append("run report indicates the smoke run was stopped")
     report_errors = list(report.get("errors", []))

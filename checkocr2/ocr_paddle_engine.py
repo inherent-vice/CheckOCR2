@@ -59,6 +59,7 @@ def create_paddleocr_pipeline_reader(
             diagnostics=paddle_runtime_diagnostics(),
         )
         from paddleocr import PaddleOCR
+
         record_startup_event("paddle_import_done", mode="pipeline")
     except Exception as exc:
         diagnostics = paddle_runtime_diagnostics()
@@ -68,9 +69,7 @@ def create_paddleocr_pipeline_reader(
             error=str(exc),
             diagnostics=diagnostics,
         )
-        raise OCREngineError(
-            f"PaddleOCR import failed: {exc}; diagnostics={diagnostics}"
-        ) from exc
+        raise OCREngineError(f"PaddleOCR import failed: {exc}; diagnostics={diagnostics}") from exc
 
     params = paddleocr_params(languages, gpu=gpu)
     diagnostics = paddle_runtime_diagnostics(_model_names_from_params(params))
@@ -112,6 +111,7 @@ def create_paddle_text_recognition_reader(
             diagnostics=paddle_runtime_diagnostics(),
         )
         from paddleocr import TextRecognition
+
         record_startup_event("paddle_import_done", mode="recognition")
     except Exception as exc:
         diagnostics = paddle_runtime_diagnostics()
@@ -121,9 +121,7 @@ def create_paddle_text_recognition_reader(
             error=str(exc),
             diagnostics=diagnostics,
         )
-        raise OCREngineError(
-            f"PaddleOCR import failed: {exc}; diagnostics={diagnostics}"
-        ) from exc
+        raise OCREngineError(f"PaddleOCR import failed: {exc}; diagnostics={diagnostics}") from exc
 
     params = paddle_recognition_params(languages, gpu=gpu)
     diagnostics = paddle_runtime_diagnostics(_model_names_from_params(params))
@@ -273,7 +271,9 @@ def paddle_runtime_diagnostics(model_names: Sequence[str] = ()) -> dict[str, Any
         "protobuf_impl": os.environ.get("PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION"),
         "cpu_threads": paddle_cpu_threads(),
         "packaged_models": {
-            str(model_name): str(model_dir) if (model_dir := packaged_model_dir(str(model_name))) else None
+            str(model_name): str(model_dir)
+            if (model_dir := packaged_model_dir(str(model_name)))
+            else None
             for model_name in model_names
         },
     }

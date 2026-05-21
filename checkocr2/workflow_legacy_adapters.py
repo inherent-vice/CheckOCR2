@@ -75,8 +75,12 @@ class LegacyEasyOcrAdapter:
         timing["ocr_timing_ms"] = ocr_timing
         ocr_confidences = self.get_ocr_confidences()
         if ocr_confidences:
-            self.row_metadata_by_index.setdefault(context.index, {})["ocr_confidence"] = dict(ocr_confidences)
+            self.row_metadata_by_index.setdefault(context.index, {})["ocr_confidence"] = dict(
+                ocr_confidences
+            )
         ocr_fallbacks = self.get_ocr_fallbacks()
         if ocr_fallbacks:
-            self.row_metadata_by_index.setdefault(context.index, {})["ocr_fallback"] = dict(ocr_fallbacks)
+            self.row_metadata_by_index.setdefault(context.index, {})["ocr_fallback"] = dict(
+                ocr_fallbacks
+            )
         return OcrResult(date_result, rate_result, metadata={"timing_ms": timing})

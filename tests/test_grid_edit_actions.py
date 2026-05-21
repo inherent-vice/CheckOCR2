@@ -142,7 +142,13 @@ def test_on_cell_double_click_creates_entry_and_binds_legacy_edit_events(monkeyp
     assert app.theme_manager.registered == [
         (
             entry,
-            {"bg": "white", "fg": "on_surface", "insertbackground": "on_surface", "relief": "solid", "bd": 1},
+            {
+                "bg": "white",
+                "fg": "on_surface",
+                "insertbackground": "on_surface",
+                "relief": "solid",
+                "bd": 1,
+            },
         )
     ]
     assert app.theme_manager.apply_count == 1
@@ -234,7 +240,9 @@ def test_focus_out_saves_only_when_entry_still_exists(monkeypatch):
     entry = FakeEntry(app.grid_tree, font=("Segoe UI", 9))
     app._editing_cell_entry = entry
     calls = []
-    monkeypatch.setattr(app, "_save_cell_edit", lambda row_index, col_name: calls.append((row_index, col_name)))
+    monkeypatch.setattr(
+        app, "_save_cell_edit", lambda row_index, col_name: calls.append((row_index, col_name))
+    )
 
     grid_edit_actions.save_cell_edit_on_focus_out(app, 0, "name")
     entry.exists = False
@@ -262,16 +270,25 @@ def test_legacy_app_grid_edit_methods_delegate(ocr_module, monkeypatch):
     event = object()
     calls = []
 
-    monkeypatch.setattr(ocr_module, "on_cell_double_click", lambda actual_app, actual_event: calls.append(("open", actual_app, actual_event)))
+    monkeypatch.setattr(
+        ocr_module,
+        "on_cell_double_click",
+        lambda actual_app, actual_event: calls.append(("open", actual_app, actual_event)),
+    )
     monkeypatch.setattr(
         ocr_module,
         "save_cell_edit_on_focus_out",
-        lambda actual_app, row_index, col_name: calls.append(("focus_out", actual_app, row_index, col_name)),
+        lambda actual_app, row_index, col_name: calls.append(
+            ("focus_out", actual_app, row_index, col_name)
+        ),
     )
     monkeypatch.setattr(
         ocr_module,
         "save_cell_edit",
-        lambda actual_app, row_index, col_name: calls.append(("save", actual_app, row_index, col_name)) or "break",
+        lambda actual_app, row_index, col_name: calls.append(
+            ("save", actual_app, row_index, col_name)
+        )
+        or "break",
     )
     monkeypatch.setattr(
         ocr_module,

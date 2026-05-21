@@ -7,8 +7,7 @@ from typing import Protocol
 
 
 class ThemeManagerLike(Protocol):
-    def register_widget(self, widget: object, style_config: dict[str, object]) -> None:
-        ...
+    def register_widget(self, widget: object, style_config: dict[str, object]) -> None: ...
 
 
 class CoordinatesPanelHost(Protocol):
@@ -19,23 +18,17 @@ class CoordinatesPanelHost(Protocol):
         parent: object,
         title: str,
         fill_parent: bool = False,
-    ) -> object:
-        ...
+    ) -> object: ...
 
-    def relocate_clickpoint(self) -> None:
-        ...
+    def relocate_clickpoint(self) -> None: ...
 
-    def relocate_allarea(self) -> None:
-        ...
+    def relocate_allarea(self) -> None: ...
 
-    def relocate_datearea(self) -> None:
-        ...
+    def relocate_datearea(self) -> None: ...
 
-    def relocate_ratearea(self) -> None:
-        ...
+    def relocate_ratearea(self) -> None: ...
 
-    def show_area_preview(self) -> None:
-        ...
+    def show_area_preview(self) -> None: ...
 
 
 def create_coordinates_panel(app: CoordinatesPanelHost, parent: object) -> None:
@@ -52,10 +45,42 @@ def create_coordinates_panel(app: CoordinatesPanelHost, parent: object) -> None:
     grid_container.grid_columnconfigure(1, weight=1)
 
     buttons = [
-        ("🎯 클릭 포인트", app.relocate_clickpoint, {"bg": "accent", "fg": "white", "activebackground": "dark"}, 0, 0, (0, 2), (0, 2)),
-        ("🔍 전체 영역", app.relocate_allarea, {"bg": "primary", "fg": "white", "activebackground": "dark"}, 0, 1, (2, 0), (0, 2)),
-        ("🔍 날짜 영역", app.relocate_datearea, {"bg": "success", "fg": "white", "activebackground": "dark"}, 1, 0, (0, 2), (2, 0)),
-        ("🔍 금리 영역", app.relocate_ratearea, {"bg": "warning", "fg": "white", "activebackground": "dark"}, 1, 1, (2, 0), (2, 0)),
+        (
+            "🎯 클릭 포인트",
+            app.relocate_clickpoint,
+            {"bg": "accent", "fg": "white", "activebackground": "dark"},
+            0,
+            0,
+            (0, 2),
+            (0, 2),
+        ),
+        (
+            "🔍 전체 영역",
+            app.relocate_allarea,
+            {"bg": "primary", "fg": "white", "activebackground": "dark"},
+            0,
+            1,
+            (2, 0),
+            (0, 2),
+        ),
+        (
+            "🔍 날짜 영역",
+            app.relocate_datearea,
+            {"bg": "success", "fg": "white", "activebackground": "dark"},
+            1,
+            0,
+            (0, 2),
+            (2, 0),
+        ),
+        (
+            "🔍 금리 영역",
+            app.relocate_ratearea,
+            {"bg": "warning", "fg": "white", "activebackground": "dark"},
+            1,
+            1,
+            (2, 0),
+            (2, 0),
+        ),
     ]
     for text, command, style, row, column, padx, pady in buttons:
         button = tk.Button(

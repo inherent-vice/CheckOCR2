@@ -117,14 +117,8 @@ def test_check_ocr_repeatability_rejects_output_metric_changes():
 
     assert report["accepted"] is False
     assert "run 2 exact_accuracy changed: 0.99 != 1.0" in report["errors"]
-    assert (
-        "run 2 blank_on_expected_nonempty_count changed: 1 != 0"
-        in report["errors"]
-    )
-    assert (
-        "run 2 field date false_positive_count changed: 1 != 0"
-        in report["errors"]
-    )
+    assert "run 2 blank_on_expected_nonempty_count changed: 1 != 0" in report["errors"]
+    assert "run 2 field date false_positive_count changed: 1 != 0" in report["errors"]
 
 
 def test_check_ocr_repeatability_cli_writes_failure_json(tmp_path):

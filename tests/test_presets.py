@@ -86,9 +86,7 @@ def make_app():
     )
     app.get_current_ui_settings = lambda: {"click_point": (1, 2)}
     app.apply_settings_to_ui = lambda settings: app.applied_settings.append(settings)
-    app.update_preset_combo = lambda: setattr(
-        app, "updated_presets", app.updated_presets + 1
-    )
+    app.update_preset_combo = lambda: setattr(app, "updated_presets", app.updated_presets + 1)
     return app
 
 
@@ -112,8 +110,7 @@ def capture_messages(monkeypatch, *, askyesno=True, askstring=None):
     monkeypatch.setattr(
         presets.simpledialog,
         "askstring",
-        lambda *args, **kwargs: messages["askstring"].append((args, kwargs))
-        or askstring,
+        lambda *args, **kwargs: messages["askstring"].append((args, kwargs)) or askstring,
     )
     return messages
 

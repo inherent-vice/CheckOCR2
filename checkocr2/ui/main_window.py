@@ -22,9 +22,7 @@ from checkocr2.ui.toolbar import create_simple_toolbar
 class ThemeManagerLike(Protocol):
     def get_color(self, color_key: str, default: str | None = None) -> str: ...
 
-    def register_widget(
-        self, widget: object, style_config: dict[str, object]
-    ) -> None: ...
+    def register_widget(self, widget: object, style_config: dict[str, object]) -> None: ...
 
 
 class MainWindowHost(Protocol):

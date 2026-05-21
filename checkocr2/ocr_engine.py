@@ -111,7 +111,9 @@ def create_easyocr_reader(languages: Sequence[str], *, gpu: bool = False) -> Eas
         raise OCREngineError(f"EasyOCR reader initialization failed: {exc}") from exc
 
 
-def read_ocr_text(reader: EasyOcrReaderLike, image, *, detail: int = 0, allowlist: str | None = None):
+def read_ocr_text(
+    reader: EasyOcrReaderLike, image, *, detail: int = 0, allowlist: str | None = None
+):
     kwargs: dict[str, Any] = {"detail": detail}
     if allowlist is not None:
         kwargs["allowlist"] = allowlist

@@ -315,10 +315,7 @@ def wait_for_ocr_ready(app: Any, *, timeout_seconds: float) -> None:
     deadline = time.monotonic() + timeout_seconds
     while time.monotonic() < deadline:
         app.update()
-        if (
-            app.ocr_workflow_manager.ocr_reader is not None
-            and runtime_state_value(app) == "Ready"
-        ):
+        if app.ocr_workflow_manager.ocr_reader is not None and runtime_state_value(app) == "Ready":
             return
         if str(getattr(app, "runtime_state", "")).endswith("ERROR"):
             raise RuntimeError("OCR initialization entered Error state")

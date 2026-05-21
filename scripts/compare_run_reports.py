@@ -185,10 +185,14 @@ def validate_same_input_rows(
 ) -> bool:
     same_input = True
     if len(baseline_rows) != len(candidate_rows):
-        errors.append(f"row count mismatch: baseline={len(baseline_rows)}, candidate={len(candidate_rows)}")
+        errors.append(
+            f"row count mismatch: baseline={len(baseline_rows)}, candidate={len(candidate_rows)}"
+        )
         same_input = False
 
-    for index, (baseline_row, candidate_row) in enumerate(zip(baseline_rows, candidate_rows, strict=False)):
+    for index, (baseline_row, candidate_row) in enumerate(
+        zip(baseline_rows, candidate_rows, strict=False)
+    ):
         baseline_key = row_identity(baseline_row)
         candidate_key = row_identity(candidate_row)
         if baseline_key != candidate_key:
@@ -209,7 +213,9 @@ def find_output_changes(
     candidate_rows: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
     changes: list[dict[str, Any]] = []
-    for index, (baseline_row, candidate_row) in enumerate(zip(baseline_rows, candidate_rows, strict=False)):
+    for index, (baseline_row, candidate_row) in enumerate(
+        zip(baseline_rows, candidate_rows, strict=False)
+    ):
         for field in ("date", "rate"):
             baseline_value = str(baseline_row.get(field, "") or "")
             candidate_value = str(candidate_row.get(field, "") or "")
@@ -244,11 +250,15 @@ def summarize_report(
             row_total_ms = float(raw_value)
         except (TypeError, ValueError):
             row_index = row.get("index", position)
-            timing_errors.append(f"{label} row {row_index} has non-numeric row_total_ms: {raw_value}")
+            timing_errors.append(
+                f"{label} row {row_index} has non-numeric row_total_ms: {raw_value}"
+            )
             continue
         if not math.isfinite(row_total_ms) or row_total_ms <= 0:
             row_index = row.get("index", position)
-            timing_errors.append(f"{label} row {row_index} has non-positive row_total_ms: {raw_value}")
+            timing_errors.append(
+                f"{label} row {row_index} has non-positive row_total_ms: {raw_value}"
+            )
             continue
         row_total_values.append(row_total_ms)
     blank_date_count = sum(1 for row in rows if not str(row.get("date", "") or "").strip())

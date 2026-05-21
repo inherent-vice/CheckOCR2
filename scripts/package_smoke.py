@@ -82,7 +82,9 @@ def positive_int(value: str) -> int:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("exe_path", type=Path, help="Path to the Check Capture OCR package executable")
+    parser.add_argument(
+        "exe_path", type=Path, help="Path to the Check Capture OCR package executable"
+    )
     parser.add_argument(
         "--title-fragment",
         default=DEFAULT_TITLE_FRAGMENT,
@@ -199,9 +201,7 @@ def iter_window_titles() -> list[WindowInfo]:
     from ctypes import wintypes
 
     user32 = ctypes.windll.user32
-    enum_windows_proc = ctypes.WINFUNCTYPE(
-        wintypes.BOOL, wintypes.HWND, wintypes.LPARAM
-    )
+    enum_windows_proc = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
 
     user32.EnumWindows.argtypes = [enum_windows_proc, wintypes.LPARAM]
     user32.EnumWindows.restype = wintypes.BOOL
@@ -559,9 +559,7 @@ def run_package_smoke(
         "exe_path": str(exe_path),
         "title_fragment": title_fragment,
         "timeout_seconds": timeout_seconds,
-        "package_size_mb": round(
-            directory_size_bytes(exe_path.parent) / (1024 * 1024), 3
-        ),
+        "package_size_mb": round(directory_size_bytes(exe_path.parent) / (1024 * 1024), 3),
         "max_package_size_mb": max_package_size_mb,
         "max_startup_seconds": max_startup_seconds,
         "min_window_width": min_window_width,
@@ -704,9 +702,7 @@ def run_package_smoke(
                             exit_code = 1
                     if require_settings_file and exit_code == 0:
                         expected_appdata_dir = (
-                            Path(str(report["appdata_dir"]))
-                            if report.get("appdata_dir")
-                            else None
+                            Path(str(report["appdata_dir"])) if report.get("appdata_dir") else None
                         )
                         settings_error = validate_smoke_settings_file(
                             smoke_status,
@@ -747,16 +743,11 @@ def run_package_smoke(
                     close_window=close_window,
                 )
                 report["clean_exit"] = clean_exit_report
-                if (
-                    not clean_exit_report.get("closed")
-                    or clean_exit_report.get("exit_code") != 0
-                ):
+                if not clean_exit_report.get("closed") or clean_exit_report.get("exit_code") != 0:
                     report.update(
                         {
                             "status": "clean_exit_failed",
-                            "error": clean_exit_report.get(
-                                "error", "Process did not exit cleanly"
-                            ),
+                            "error": clean_exit_report.get("error", "Process did not exit cleanly"),
                         }
                     )
                     exit_code = 1
@@ -788,9 +779,7 @@ def run_package_smoke(
     finally:
         if process is not None:
             try:
-                report["termination"] = terminate_process(
-                    process, terminate_timeout_seconds
-                )
+                report["termination"] = terminate_process(process, terminate_timeout_seconds)
             except OSError as exc:
                 report["termination"] = {
                     "terminated": False,
@@ -842,23 +831,16 @@ def validate_smoke_settings_file(
         try:
             settings_path.resolve().relative_to(expected_appdata_dir.resolve())
         except ValueError:
-            return (
-                "Reported settings_file is outside the smoke APPDATA directory: "
-                f"{settings_file}"
-            )
+            return f"Reported settings_file is outside the smoke APPDATA directory: {settings_file}"
     return None
 
 
 def validate_paddle_ocr_ready_status(smoke_status: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     if smoke_status.get("requested_ocr_engine") != "paddle":
-        errors.append(
-            "OCR Ready status requested_ocr_engine must be paddle for --paddle-package"
-        )
+        errors.append("OCR Ready status requested_ocr_engine must be paddle for --paddle-package")
     if smoke_status.get("actual_ocr_engine") != "paddle":
-        errors.append(
-            "OCR Ready status actual_ocr_engine must be paddle for --paddle-package"
-        )
+        errors.append("OCR Ready status actual_ocr_engine must be paddle for --paddle-package")
     if smoke_status.get("ocr_fallback_enabled") is not False:
         errors.append("OCR Ready status must report blank fallback disabled")
     if smoke_status.get("ocr_fallback_engine") is not None:
@@ -915,12 +897,8 @@ def package_distributions(package_root: Path) -> dict[str, str]:
     for dist_info_dir in sorted(package_root.glob("*.dist-info")):
         if not dist_info_dir.is_dir():
             continue
-        distribution_name, distribution_version = read_distribution_metadata(
-            dist_info_dir
-        )
-        distributions[normalize_distribution_name(distribution_name)] = (
-            distribution_version
-        )
+        distribution_name, distribution_version = read_distribution_metadata(dist_info_dir)
+        distributions[normalize_distribution_name(distribution_name)] = distribution_version
     return distributions
 
 
@@ -929,9 +907,7 @@ def read_distribution_metadata(dist_info_dir: Path) -> tuple[str, str]:
     distribution_name: str | None = None
     distribution_version: str | None = None
     try:
-        for line in metadata_path.read_text(
-            encoding="utf-8", errors="replace"
-        ).splitlines():
+        for line in metadata_path.read_text(encoding="utf-8", errors="replace").splitlines():
             key, separator, value = line.partition(":")
             if not separator:
                 continue
@@ -1015,9 +991,7 @@ def directory_size_bytes(path: Path) -> int:
 
 
 def smoke_status_path() -> Path:
-    return (
-        Path(tempfile.gettempdir()) / f"checkocr2-package-smoke-{uuid.uuid4().hex}.json"
-    )
+    return Path(tempfile.gettempdir()) / f"checkocr2-package-smoke-{uuid.uuid4().hex}.json"
 
 
 class TemporarySmokeEnvironment:

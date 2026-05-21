@@ -95,7 +95,5 @@ def write_package_smoke_status(
         startup_trace_file=startup_trace_file,
         now=now,
     )
-    path.write_text(
-        json.dumps(payload, ensure_ascii=False, sort_keys=True), encoding="utf-8"
-    )
+    path.write_text(json.dumps(payload, ensure_ascii=False, sort_keys=True), encoding="utf-8")
     return path

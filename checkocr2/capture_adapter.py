@@ -82,7 +82,9 @@ def capture_screenshots(
 
     x1_all, y1_all, x2_all, y2_all = coords["all"]
     if not (x2_all > x1_all and y2_all > y1_all):
-        message_queue.put(("log", f"[{safe_stock_code}] 전체 영역 좌표 오류: {coords['all']}", "ERROR"))
+        message_queue.put(
+            ("log", f"[{safe_stock_code}] 전체 영역 좌표 오류: {coords['all']}", "ERROR")
+        )
         timing["capture_total_ms"] = _elapsed_ms(capture_started)
         return CaptureScreenshotsResult(None, None, timing)
 
@@ -101,10 +103,14 @@ def capture_screenshots(
 
     x1_date, y1_date, x2_date, y2_date = coords["date"]
     if not (x2_date > x1_date and y2_date > y1_date):
-        message_queue.put(("log", f"[{safe_stock_code}] 날짜 영역 좌표 오류: {coords['date']}", "ERROR"))
+        message_queue.put(
+            ("log", f"[{safe_stock_code}] 날짜 영역 좌표 오류: {coords['date']}", "ERROR")
+        )
     else:
         screenshot_started = perf_counter()
-        screenshot_date = screenshot_func(region=(x1_date, y1_date, x2_date - x1_date, y2_date - y1_date))
+        screenshot_date = screenshot_func(
+            region=(x1_date, y1_date, x2_date - x1_date, y2_date - y1_date)
+        )
         timing["capture_date_ms"] = _elapsed_ms(screenshot_started)
         if save_details:
             save_started = perf_counter()
@@ -118,10 +124,14 @@ def capture_screenshots(
 
     x1_rate, y1_rate, x2_rate, y2_rate = coords["rate"]
     if not (x2_rate > x1_rate and y2_rate > y1_rate):
-        message_queue.put(("log", f"[{safe_stock_code}] 금리 영역 좌표 오류: {coords['rate']}", "ERROR"))
+        message_queue.put(
+            ("log", f"[{safe_stock_code}] 금리 영역 좌표 오류: {coords['rate']}", "ERROR")
+        )
     else:
         screenshot_started = perf_counter()
-        screenshot_rate = screenshot_func(region=(x1_rate, y1_rate, x2_rate - x1_rate, y2_rate - y1_rate))
+        screenshot_rate = screenshot_func(
+            region=(x1_rate, y1_rate, x2_rate - x1_rate, y2_rate - y1_rate)
+        )
         timing["capture_rate_ms"] = _elapsed_ms(screenshot_started)
         if save_details:
             save_started = perf_counter()

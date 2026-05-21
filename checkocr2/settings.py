@@ -45,7 +45,9 @@ def user_settings_path() -> Path:
     return Path.home() / ".checkocr2" / "settings.json"
 
 
-def deep_merge_defaults(data: dict[str, Any], defaults: dict[str, Any] | None = None) -> dict[str, Any]:
+def deep_merge_defaults(
+    data: dict[str, Any], defaults: dict[str, Any] | None = None
+) -> dict[str, Any]:
     result = copy.deepcopy(defaults or DEFAULT_SETTINGS)
     for key, value in data.items():
         if isinstance(value, dict) and isinstance(result.get(key), dict):

@@ -62,7 +62,9 @@ def test_run_matrix_summarizes_baseline_comparisons(monkeypatch, tmp_path):
                     "invalid_path_cases": 0,
                     "exact_accuracy": 0.0 if is_baseline else (1.0 if is_improved else 0.0),
                     "blank_count": 1 if is_baseline else (0 if is_improved else 1),
-                    "blank_on_expected_nonempty_count": 1 if is_baseline else (0 if is_improved else 1),
+                    "blank_on_expected_nonempty_count": 1
+                    if is_baseline
+                    else (0 if is_improved else 1),
                     "false_positive_count": 0,
                     "p95_latency_ms": 10.0 if is_baseline else (8.0 if is_improved else 12.0),
                 },

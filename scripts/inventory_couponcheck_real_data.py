@@ -90,10 +90,7 @@ def inspect_day(
     date_crops = [path for path in png_files if path.stem.lower().endswith("_date")]
     rate_crops = [path for path in png_files if path.stem.lower().endswith("_rate")]
     full_area = [
-        path
-        for path in png_files
-        if path not in set(date_crops)
-        and path not in set(rate_crops)
+        path for path in png_files if path not in set(date_crops) and path not in set(rate_crops)
     ]
     return {
         "day": day,
@@ -154,9 +151,7 @@ def summarize_days(days: list[dict[str, Any]]) -> dict[str, Any]:
         "png_count_total": sum(day["png_count"] for day in days),
         "date_crop_count_total": sum(day["date_crop_count"] for day in days),
         "rate_crop_count_total": sum(day["rate_crop_count"] for day in days),
-        "days_with_missing_inputs": [
-            day["day"] for day in days if day["missing_inputs"]
-        ],
+        "days_with_missing_inputs": [day["day"] for day in days if day["missing_inputs"]],
         "image_size_counts": aggregate_image_sizes(days),
     }
 
@@ -196,4 +191,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

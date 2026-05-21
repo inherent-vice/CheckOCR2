@@ -20,7 +20,9 @@ Build: test"""
 def test_show_shortcuts_dialog_uses_existing_title_and_text():
     calls = []
 
-    show_shortcuts_dialog(parent="app", showinfo=lambda *args, **kwargs: calls.append((args, kwargs)))
+    show_shortcuts_dialog(
+        parent="app", showinfo=lambda *args, **kwargs: calls.append((args, kwargs))
+    )
 
     assert calls == [((EXPECTED_SHORTCUTS_TITLE, EXPECTED_SHORTCUTS_TEXT), {"parent": "app"})]
 
@@ -32,7 +34,9 @@ def test_show_about_dialog_includes_build_summary(monkeypatch):
         "checkocr2.ui.dialogs.load_build_metadata",
         lambda: {"app_version": "7.0.0", "python_version": "3.12"},
     )
-    monkeypatch.setattr("checkocr2.ui.dialogs.format_build_metadata", lambda _metadata: "Build: test")
+    monkeypatch.setattr(
+        "checkocr2.ui.dialogs.format_build_metadata", lambda _metadata: "Build: test"
+    )
 
     show_about_dialog(parent="app", showinfo=lambda *args, **kwargs: calls.append((args, kwargs)))
 

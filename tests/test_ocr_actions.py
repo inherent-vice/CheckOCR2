@@ -50,7 +50,10 @@ class FakeApp:
         self.valid = valid
         self.current_settings = {"click_point": (1, 2)}
         self.stop_ui_calls = 0
-        self.logger = SimpleNamespace(exception_calls=[], exception=lambda message: self.logger.exception_calls.append(message))
+        self.logger = SimpleNamespace(
+            exception_calls=[],
+            exception=lambda message: self.logger.exception_calls.append(message),
+        )
 
     def _set_runtime_state(self, state):
         self.runtime_states.append(state)

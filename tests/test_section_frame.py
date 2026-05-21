@@ -98,9 +98,7 @@ def test_create_section_frame_styled_can_fill_parent(monkeypatch):
     )
 
     outer_frame = FakeFrame.created[0]
-    assert outer_frame.pack_calls == [
-        {"fill": "both", "expand": True, "padx": 3, "pady": 3}
-    ]
+    assert outer_frame.pack_calls == [{"fill": "both", "expand": True, "padx": 3, "pady": 3}]
 
 
 def test_legacy_section_frame_method_delegates(ocr_module, monkeypatch):
@@ -111,9 +109,7 @@ def test_legacy_section_frame_method_delegates(ocr_module, monkeypatch):
         calls.append((app_ref, parent, title, fill_parent))
         return "content"
 
-    monkeypatch.setattr(
-        ocr_module, "create_section_frame_action", fake_create_section_frame
-    )
+    monkeypatch.setattr(ocr_module, "create_section_frame_action", fake_create_section_frame)
 
     result = app._create_section_frame_styled("parent", "title", fill_parent=True)
 
@@ -132,9 +128,7 @@ def test_legacy_section_frame_method_preserves_positional_fill_parent(
         calls.append((app_ref, parent, title, fill_parent))
         return "content"
 
-    monkeypatch.setattr(
-        ocr_module, "create_section_frame_action", fake_create_section_frame
-    )
+    monkeypatch.setattr(ocr_module, "create_section_frame_action", fake_create_section_frame)
 
     result = app._create_section_frame_styled("parent", "title", True)
 

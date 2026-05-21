@@ -234,7 +234,12 @@ class WorkflowRunner:
             _set_result(source_row, result.date, result.rate, STATUS_DONE)
             self._emit(grid_update_event("complete", index, result.date, result.rate, STATUS_DONE))
             _record_update_timing(result, _elapsed_ms(update_started))
-            self._emit(log_event(f"[{row.code}] complete - date: '{result.date}', rate: '{result.rate}'", "SUCCESS"))
+            self._emit(
+                log_event(
+                    f"[{row.code}] complete - date: '{result.date}', rate: '{result.rate}'",
+                    "SUCCESS",
+                )
+            )
             processed_count += 1
 
         intent = FinalizationIntent(
@@ -253,7 +258,9 @@ class WorkflowRunner:
             self._emit(log_event(f"[{row.code}] capture failed: {exc}", "ERROR"))
             return None
 
-    def _read_ocr(self, images: CapturedImages, row: OcrRow, context: WorkflowContext) -> OcrResult | None:
+    def _read_ocr(
+        self, images: CapturedImages, row: OcrRow, context: WorkflowContext
+    ) -> OcrResult | None:
         try:
             return self.ocr.read(images, row, context)
         except Exception as exc:

@@ -154,7 +154,9 @@ def test_wait_for_ocr_ready_requires_runtime_ready_state(monkeypatch):
                 self.runtime_state = "Ready"
 
     app = FakeApp()
-    monkeypatch.setattr("scripts.run_live_smoke_with_local_simulator.time.sleep", lambda _seconds: None)
+    monkeypatch.setattr(
+        "scripts.run_live_smoke_with_local_simulator.time.sleep", lambda _seconds: None
+    )
 
     wait_for_ocr_ready(app, timeout_seconds=1.0)
 

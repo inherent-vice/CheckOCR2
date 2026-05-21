@@ -411,7 +411,9 @@ def test_launch_source_entrypoint_uses_cwd_and_suppresses_stdio(monkeypatch, tmp
 
     monkeypatch.setattr(source_gui_smoke.subprocess, "Popen", fake_popen)
 
-    process = source_gui_smoke.launch_source_entrypoint(["python", "-m", "checkocr2.main"], tmp_path)
+    process = source_gui_smoke.launch_source_entrypoint(
+        ["python", "-m", "checkocr2.main"], tmp_path
+    )
 
     assert process.pid == 123
     assert calls == [

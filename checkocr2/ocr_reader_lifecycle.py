@@ -64,12 +64,11 @@ def initialize_ocr_reader_with_fallback(
     engine_name: str | None = None,
 ) -> EasyOcrReaderLike | None:
     gpu_enabled = False
-    selected_engine = normalize_ocr_engine(
-        engine_name or configured_ocr_engine(settings_manager)
-    )
+    selected_engine = normalize_ocr_engine(engine_name or configured_ocr_engine(settings_manager))
     languages = default_ocr_languages(selected_engine)
     primary_label = engine_label(selected_engine)
     if reader_factory is None:
+
         def reader_factory(langs, *, gpu=False):
             return create_ocr_reader(
                 selected_engine,
@@ -80,9 +79,7 @@ def initialize_ocr_reader_with_fallback(
     try:
         logger.info(f"{primary_label} 초기화 중... ({language_label(languages)})")
         reader = reader_factory(languages, gpu=gpu_enabled)
-        logger.info(
-            f"{primary_label} 초기화 완료 - 언어: {languages}, GPU: {gpu_enabled}"
-        )
+        logger.info(f"{primary_label} 초기화 완료 - 언어: {languages}, GPU: {gpu_enabled}")
         return reader
     except OCR_INIT_EXCEPTIONS as exc:
         logger.error(f"{primary_label} 초기화 실패: {exc}")
