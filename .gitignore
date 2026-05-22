@@ -42,3 +42,9 @@ benchmark*.json
 # PyInstaller / cx_Freeze
 dist/
 build/
+dist/
+build/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
