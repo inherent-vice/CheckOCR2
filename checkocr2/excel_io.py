@@ -42,14 +42,19 @@ def load_grid_rows(file_path: str | os.PathLike[str]) -> tuple[list[dict[str, st
         raise ExcelIOError(f"Excel file could not be read: {exc}") from exc
     col_map, missing = resolve_columns(list(df.columns))
 
+    code_col = col_map.get(CODE_COL)
+    name_col = col_map.get(NAME_COL)
+    has_code = code_col is not None and code_col in df.columns
+    has_name = name_col is not None and name_col in df.columns
+
+    # Performance optimization: use to_dict('records') instead of iterrows
+    # as iterrows creates a Pandas Series for each row, adding significant overhead.
     rows: list[dict[str, str]] = []
-    for _, source_row in df.iterrows():
+    for source_row in df.to_dict("records"):
         row = empty_row()
-        code_col = col_map.get(CODE_COL)
-        name_col = col_map.get(NAME_COL)
-        if code_col and code_col in source_row:
+        if has_code and code_col is not None:
             row[CODE_COL] = _excel_cell_text(source_row[code_col])
-        if name_col and name_col in source_row:
+        if has_name and name_col is not None:
             row[NAME_COL] = _excel_cell_text(source_row[name_col])
         rows.append(row)
     return rows, missing
