@@ -15,10 +15,10 @@ def test_output_folder_for_input_file_uses_parent_and_cleaner():
         return path.replace("\\", "/")
 
     assert (
-        output_folder_for_input_file(r"C:\input\sample.xlsx", clean_folder=clean)
+        output_folder_for_input_file("C:/input/sample.xlsx", clean_folder=clean)
         == "C:/input"
     )
-    assert seen == [r"C:\input"]
+    assert seen == ["C:/input"]
 
 
 def test_normalize_initial_output_path_preserves_unc_and_normalizes_single_slash():

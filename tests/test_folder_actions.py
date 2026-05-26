@@ -68,16 +68,14 @@ def test_browse_input_excel_sets_input_output_and_logs_parent_folder():
 
     def askopenfilename(**kwargs):
         calls.append(kwargs)
-        return r"C:\input\source.xlsx"
+        return "C:/input/source.xlsx"
 
     folder_actions.browse_input_excel(app, askopenfilename=askopenfilename)
 
-    assert calls == [
-        {"title": "엑셀 파일 선택", "filetypes": [("Excel files", "*.xlsx;*.xls")]}
-    ]
-    assert app.input_excel_path.get() == r"C:\input\source.xlsx"
+    assert calls == [{"title": "엑셀 파일 선택", "filetypes": [("Excel files", "*.xlsx;*.xls")]}]
+    assert app.input_excel_path.get() == "C:/input/source.xlsx"
     assert app.output_folder_path.get() == "C:/input"
-    assert ("info", r"Excel 파일 선택됨: C:\input\source.xlsx") in app.logger.entries
+    assert ("info", "Excel 파일 선택됨: C:/input/source.xlsx") in app.logger.entries
 
 
 def test_browse_output_folder_uses_initial_dir_sets_cleaned_path_and_warns_for_unc():
@@ -238,7 +236,7 @@ def test_open_output_folder_posix_unc_converts_to_smb_url():
         showerror=lambda title, message: None,
     )
 
-    assert runs == [(["open", "smb://server/share/folder"], True, 10)]
+    assert runs == [(["open", "--", "smb://server/share/folder"], True, 10)]
 
 
 def test_open_output_folder_reports_command_failure():
