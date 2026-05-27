@@ -1,0 +1,3 @@
+## 2026-05-27 - ToolTips for Tkinter Icon-only Buttons
+**Learning:** Icon-only buttons (like the `📂` open folder button in the CheckOCR2 app) lack necessary context for screen reader users and those unfamiliar with the app's iconography. Tkinter's testing environment is highly sensitive to lifecycle and geometry methods (`bind`, `after`, `winfo_rootx`, etc.) when adding hover components.
+**Action:** When adding standard UX hover patterns (like `ToolTip`) in Tkinter apps, always ensure that test mocks (`FakeWidget`) are proactively updated to stub out asynchronous and geometry methods to avoid regressions.
