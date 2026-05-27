@@ -43,13 +43,20 @@ def load_grid_rows(file_path: str | os.PathLike[str]) -> tuple[list[dict[str, st
     col_map, missing = resolve_columns(list(df.columns))
 
     rows: list[dict[str, str]] = []
-    for _, source_row in df.iterrows():
+
+    # ⚡ Bolt Optimization: Hoist loop-invariant lookups outside the loop
+    code_col = col_map.get(CODE_COL)
+    name_col = col_map.get(NAME_COL)
+    has_code = code_col is not None
+    has_name = name_col is not None
+
+    # ⚡ Bolt Optimization: Use to_dict('records') instead of iterrows() for ~2x speedup
+    records = df.to_dict("records")
+    for source_row in records:
         row = empty_row()
-        code_col = col_map.get(CODE_COL)
-        name_col = col_map.get(NAME_COL)
-        if code_col and code_col in source_row:
+        if has_code and code_col in source_row:
             row[CODE_COL] = _excel_cell_text(source_row[code_col])
-        if name_col and name_col in source_row:
+        if has_name and name_col in source_row:
             row[NAME_COL] = _excel_cell_text(source_row[name_col])
         rows.append(row)
     return rows, missing

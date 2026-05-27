@@ -1,0 +1,3 @@
+## 2025-05-27 - Pandas Iteration Overhead in Performance-Sensitive Paths
+**Learning:** In Pandas, iterating over rows using `df.iterrows()` carries significant overhead (often ~2x slower) compared to converting the dataframe to a list of dictionaries with `df.to_dict('records')` and iterating over that list. This is particularly noticeable in paths that load large grids.
+**Action:** Always prefer `df.to_dict('records')` over `df.iterrows()` when iterating over DataFrame rows. Additionally, ensure that loop-invariant lookups (like dictionary `.get()` calls or condition evaluations that do not depend on the iteration variable) are hoisted outside of the iteration block to avoid redundant computations.
