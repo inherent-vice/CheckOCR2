@@ -15,6 +15,24 @@ class FakeWidget:
         self.configure_calls = []
         self.__class__.created.append(self)
 
+    def bind(self, sequence=None, func=None, add=None):
+        pass
+
+    def after(self, ms, func=None, *args):
+        return "mock_timer_id"
+
+    def after_cancel(self, id):
+        pass
+
+    def winfo_rootx(self):
+        return 0
+
+    def winfo_rooty(self):
+        return 0
+
+    def winfo_height(self):
+        return 0
+
     def pack(self, **kwargs):
         self.pack_calls.append(kwargs)
 
