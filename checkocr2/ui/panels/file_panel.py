@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
+from checkocr2.ui.tooltip import ToolTip
 import tkinter as tk
 from typing import Protocol
 
 
 class ThemeManagerLike(Protocol):
-    def register_widget(self, widget: object, style_config: dict[str, object]) -> None:
-        ...
+    def register_widget(self, widget: object, style_config: dict[str, object]) -> None: ...
 
 
 class FilePanelHost(Protocol):
@@ -24,17 +24,13 @@ class FilePanelHost(Protocol):
         parent: object,
         title: str,
         fill_parent: bool = False,
-    ) -> object:
-        ...
+    ) -> object: ...
 
-    def browse_input_excel(self) -> None:
-        ...
+    def browse_input_excel(self) -> None: ...
 
-    def browse_output_folder(self) -> None:
-        ...
+    def browse_output_folder(self) -> None: ...
 
-    def open_output_folder(self) -> None:
-        ...
+    def open_output_folder(self) -> None: ...
 
 
 def create_file_panel(app: FilePanelHost, parent: object) -> None:
@@ -48,7 +44,9 @@ def create_file_panel(app: FilePanelHost, parent: object) -> None:
     app.theme_manager.register_widget(excel_frame, {"bg": "white"})
     excel_frame.pack(fill="x", pady=(0, 5))
 
-    excel_lbl = tk.Label(excel_frame, text="Excel 입력 파일:", font=(common_font[0], common_font[1], "bold"))
+    excel_lbl = tk.Label(
+        excel_frame, text="Excel 입력 파일:", font=(common_font[0], common_font[1], "bold")
+    )
     app.theme_manager.register_widget(excel_lbl, {"bg": "white", "fg": "on_surface"})
     excel_lbl.pack(anchor="w", pady=(0, 2))
 
@@ -87,7 +85,9 @@ def create_file_panel(app: FilePanelHost, parent: object) -> None:
     app.theme_manager.register_widget(output_frame, {"bg": "white"})
     output_frame.pack(fill="x", pady=(8, 0))
 
-    output_lbl = tk.Label(output_frame, text="출력 폴더:", font=(common_font[0], common_font[1], "bold"))
+    output_lbl = tk.Label(
+        output_frame, text="출력 폴더:", font=(common_font[0], common_font[1], "bold")
+    )
     app.theme_manager.register_widget(output_lbl, {"bg": "white", "fg": "on_surface"})
     output_lbl.pack(anchor="w", pady=(0, 2))
 
@@ -141,3 +141,4 @@ def create_file_panel(app: FilePanelHost, parent: object) -> None:
         {"bg": "primary", "fg": "white", "activebackground": "dark"},
     )
     app.open_folder_btn.pack(side="left", padx=(5, 0))
+    ToolTip(app.open_folder_btn, "출력 폴더 열기")
