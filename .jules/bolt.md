@@ -1,0 +1,3 @@
+## 2026-06-02 - Pandas DataFrame Iteration Performance
+**Learning:** Iterating over a Pandas DataFrame using `iterrows()` has significant overhead because it creates a new Pandas Series for each row. Using `df.to_dict('records')` converts the DataFrame into a list of native Python dictionaries, which is much faster to iterate over while maintaining similar key-based access semantics.
+**Action:** When needing to iterate over rows in a Pandas DataFrame, especially in file processing or data import paths, default to using `to_dict('records')` instead of `iterrows()` to avoid unnecessary object creation overhead.
