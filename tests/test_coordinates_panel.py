@@ -14,6 +14,7 @@ class FakeWidget:
         self.pack_calls = []
         self.grid_calls = []
         self.grid_columnconfigure_calls = []
+        self.configure_calls = []
         self.__class__.created.append(self)
 
     def pack(self, **kwargs):
@@ -24,6 +25,30 @@ class FakeWidget:
 
     def grid_columnconfigure(self, index, **kwargs):
         self.grid_columnconfigure_calls.append((index, kwargs))
+
+    def configure(self, **kwargs):
+        self.configure_calls.append(kwargs)
+
+    def bind(self, sequence, func, add=None):
+        pass
+
+    def after(self, ms, func=None, *args):
+        return "timer_id"
+
+    def after_cancel(self, id):
+        pass
+
+    def winfo_exists(self):
+        return 1
+
+    def winfo_rootx(self):
+        return 0
+
+    def winfo_rooty(self):
+        return 0
+
+    def winfo_height(self):
+        return 20
 
 
 class FakeFrame(FakeWidget):
