@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import tkinter as tk
 from typing import Protocol
+from checkocr2.ui.tooltip import ToolTip
 
 
 class ThemeManagerLike(Protocol):
@@ -85,3 +86,4 @@ def create_coordinates_panel(app: CoordinatesPanelHost, parent: object) -> None:
         {"bg": "warning", "fg": "white", "activebackground": "dark"},
     )
     preview_all_btn.pack(fill="x", pady=(8, 0))
+    ToolTip(preview_all_btn, "전체 영역 미리보기")
