@@ -8,6 +8,9 @@ import re
 from pathlib import Path
 from typing import Protocol
 
+# Pre-compile regex for performance optimization
+_SANITIZE_FILENAME_RE = re.compile(r'[\\/*?:"<>|]')
+
 
 class LoggerLike(Protocol):
     def info(self, message: str) -> None: ...
@@ -40,7 +43,9 @@ def clean_folder_path(
         prefix = "\\\\"
         cleaned_path = original_path[1:]
         if logger:
-            logger.info(f"단일 백슬래시 UNC 경로 정규화: {original_path} -> {prefix + cleaned_path}")
+            logger.info(
+                f"단일 백슬래시 UNC 경로 정규화: {original_path} -> {prefix + cleaned_path}"
+            )
     elif original_path.startswith("//"):
         is_unc = True
         prefix = "\\\\"
@@ -70,4 +75,4 @@ def updated_workbook_path(output_dir: str | os.PathLike[str], input_file_path: s
 
 
 def sanitize_filename(value: str) -> str:
-    return re.sub(r'[\\/*?:"<>|]', "_", value)
+    return _SANITIZE_FILENAME_RE.sub("_", value)
