@@ -6,6 +6,27 @@ from checkocr2.ui.panels import file_panel
 
 
 class FakeWidget:
+    def bind(self, sequence=None, func=None, add=None):
+        pass
+
+    def after(self, ms, func=None, *args):
+        return "after_id"
+
+    def after_cancel(self, id):
+        pass
+
+    def winfo_exists(self):
+        return 1
+
+    def winfo_rootx(self):
+        return 0
+
+    def winfo_rooty(self):
+        return 0
+
+    def winfo_height(self):
+        return 10
+
     created = []
 
     def __init__(self, *args, **kwargs):
@@ -89,7 +110,21 @@ def test_create_file_panel_builds_entries_and_commands(monkeypatch):
     commands = [button.kwargs["command"] for button in FakeButton.created]
     assert commands == [app.browse_input_excel, app.browse_output_folder, app.open_output_folder]
     assert [button.kwargs["text"] for button in FakeButton.created] == ["찾기", "찾기", "📂"]
-    assert app.excel_entry.pack_calls[-1] == {"side": "left", "fill": "x", "expand": True, "padx": (0, 5)}
-    assert app.output_entry.pack_calls[-1] == {"side": "left", "fill": "x", "expand": True, "padx": (0, 5)}
+    assert app.excel_entry.pack_calls[-1] == {
+        "side": "left",
+        "fill": "x",
+        "expand": True,
+        "padx": (0, 5),
+    }
+    assert app.output_entry.pack_calls[-1] == {
+        "side": "left",
+        "fill": "x",
+        "expand": True,
+        "padx": (0, 5),
+    }
     assert app.open_folder_btn.pack_calls[-1] == {"side": "left", "padx": (5, 0)}
-    assert ("bg", "white") in [(key, value) for _widget, style in app.theme_manager.registered for key, value in style.items()]
+    assert ("bg", "white") in [
+        (key, value)
+        for _widget, style in app.theme_manager.registered
+        for key, value in style.items()
+    ]

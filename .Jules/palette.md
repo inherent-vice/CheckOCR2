@@ -1,0 +1,3 @@
+## 2024-06-05 - Add ToolTip for Icon Buttons
+**Learning:** In Tkinter desktop apps, icon-only buttons (like `📂` for open folder) can be ambiguous to users. Using a custom ToolTip component (like the one created in `checkocr2/ui/tooltip.py`) improves accessibility by explaining the button's action on hover. Also, remember that `FakeWidget` in tests needs `bind`, `after`, `after_cancel` etc., if using `ToolTip`.
+**Action:** When adding icon-only buttons, always attach a ToolTip. If using custom Tkinter testing mocks (like `FakeWidget`), make sure they handle event binding (`bind`) to prevent test breakage.
