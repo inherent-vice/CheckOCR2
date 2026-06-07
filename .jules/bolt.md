@@ -1,0 +1,3 @@
+## 2024-06-07 - Optimize Pandas DataFrame Iteration
+**Learning:** In performance-sensitive paths like loading large Excel grids, iterating over a Pandas DataFrame using `df.iterrows()` has significant overhead due to Series creation per row. Converting the DataFrame to a list of dictionaries with `df.to_dict('records')` allows for much faster iteration and processing. Additionally, loop-invariant dictionary lookups should be hoisted outside the loop.
+**Action:** Always prefer `df.to_dict('records')` over `df.iterrows()` for iterating through DataFrame rows when performance matters, and inspect loops for invariants to hoist.
