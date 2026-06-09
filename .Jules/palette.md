@@ -1,0 +1,5 @@
+## 2025-02-28 - Testing Tkinter Tooltips
+
+**Learning:** When adding asynchronous UI enhancements like a `ToolTip` class that relies on `widget.after`, `<Enter>`, `<Leave>`, and dimension queries to calculate position (using `winfo_rootx`, `winfo_rooty`, `winfo_height` to avoid issues with `Button.bbox()`), these operations will break tests that use simple fake widgets. Tkinter's testing objects need to mock out the geometry query methods and task scheduling to avoid errors like missing attributes during test execution.
+
+**Action:** Whenever introducing visual micro-interactions using standard Tkinter events and timings to the UI components, update the corresponding test files to ensure the mock widgets (e.g., `FakeWidget` in `tests/test_file_panel.py`) stub out `bind`, `after`, `after_cancel`, `winfo_exists`, and coordinate query methods.
