@@ -21,6 +21,27 @@ class FakeWidget:
     def configure(self, **kwargs):
         self.configure_calls.append(kwargs)
 
+    def bind(self, sequence, func, add=None):
+        pass
+
+    def after(self, ms, func, *args):
+        return "fake_timer_id"
+
+    def after_cancel(self, id):
+        pass
+
+    def winfo_exists(self):
+        return 1
+
+    def winfo_rootx(self):
+        return 0
+
+    def winfo_rooty(self):
+        return 0
+
+    def winfo_height(self):
+        return 0
+
 
 class FakeFrame(FakeWidget):
     created = []
