@@ -7,9 +7,20 @@ from datetime import datetime
 
 from .ocr_runtime_options import DEFAULT_RATE_DECIMAL_PLACES, normalize_rate_decimal_places
 
+# Pre-compile frequent regular expressions at the module scope to avoid
+# dictionary cache lookup overhead during function calls.
+# Performance optimization: Reduces overhead in date and rate cleaning logic.
+_DATE_FORMAT_PATTERN = re.compile(r"\d{4}/\d{2}/\d{2}")
+_RATE_FORMAT_PATTERN = re.compile(r"\d+\.\d+")
+_DATE_EXTRACT_PATTERN = re.compile(r"(?<!\d)((?:19|20)\d{2})\D*(\d{1,2})\D*(\d{1,2})(?!\d)")
+_NON_DIGIT_PATTERN = re.compile(r"[^\d]")
+_NON_DIGIT_DOT_PATTERN = re.compile(r"[^\d.]")
+_RATE_TRAILING_DOT_PATTERN = re.compile(r"\d+\.")
+_RATE_DIGITS_ONLY_PATTERN = re.compile(r"\d+")
+
 
 def is_valid_date_format(value: str) -> bool:
-    if not re.fullmatch(r"\d{4}/\d{2}/\d{2}", value):
+    if not _DATE_FORMAT_PATTERN.fullmatch(value):
         return False
     try:
         datetime.strptime(value, "%Y/%m/%d")
@@ -19,17 +30,17 @@ def is_valid_date_format(value: str) -> bool:
 
 
 def is_valid_rate_format(value: str) -> bool:
-    return bool(re.fullmatch(r"\d+\.\d+", value))
+    return bool(_RATE_FORMAT_PATTERN.fullmatch(value))
 
 
 def clean_date_text(text: str) -> str:
-    for match in re.finditer(r"(?<!\d)((?:19|20)\d{2})\D*(\d{1,2})\D*(\d{1,2})(?!\d)", text):
+    for match in _DATE_EXTRACT_PATTERN.finditer(text):
         year, month, day = match.groups()
         candidate = f"{year}/{month.zfill(2)}/{day.zfill(2)}"
         if is_valid_date_format(candidate):
             return candidate
 
-    cleaned = re.sub(r"[^\d]", "", text)
+    cleaned = _NON_DIGIT_PATTERN.sub("", text)
     for start in range(0, max(0, len(cleaned) - 7)):
         chunk = cleaned[start : start + 8]
         if len(chunk) < 8:
@@ -57,6 +68,9 @@ def clean_date_text(text: str) -> str:
 
 def clean_rate_text(text: str, precision: int = DEFAULT_RATE_DECIMAL_PLACES) -> str:
     precision = normalize_rate_decimal_places(precision)
+    # Note: Benchmarking in Python 3.12 indicates chaining multiple str.replace
+    # calls is often faster than using str.translate (with str.maketrans) for
+    # simple character substitutions.
     cleaned = (
         text.replace("%", "")
         .replace(" ", "")
@@ -65,22 +79,22 @@ def clean_rate_text(text: str, precision: int = DEFAULT_RATE_DECIMAL_PLACES) -> 
         .replace("·", ".")
         .replace("ㆍ", ".")
     )
-    cleaned = re.sub(r"[^\d.]", "", cleaned)
+    cleaned = _NON_DIGIT_DOT_PATTERN.sub("", cleaned)
     if cleaned.count(".") > 1:
         parts = cleaned.split(".")
         cleaned = parts[0] + "." + "".join(parts[1:])
 
-    if re.fullmatch(r"\d+\.\d+", cleaned):
+    if _RATE_FORMAT_PATTERN.fullmatch(cleaned):
         try:
             return f"{float(cleaned):.{precision}f}"
         except ValueError:
             return cleaned
-    if re.fullmatch(r"\d+\.", cleaned):
+    if _RATE_TRAILING_DOT_PATTERN.fullmatch(cleaned):
         try:
             return f"{float(cleaned[:-1]):.{precision}f}"
         except ValueError:
             return cleaned[:-1]
-    if re.fullmatch(r"\d+", cleaned):
+    if _RATE_DIGITS_ONLY_PATTERN.fullmatch(cleaned):
         if len(cleaned) == 1:
             return f"{cleaned}.{('0' * precision)}"
         if len(cleaned) <= 6:
