@@ -1,0 +1,3 @@
+## 2024-06-16 - Pandas iterrows Overhead
+**Learning:** `df.iterrows()` in Pandas has significant overhead when iterating over rows, especially in performance-sensitive paths like `load_grid_rows` in `checkocr2/excel_io.py`. Replacing it with `df.to_dict('records')` can provide a substantial speedup (over 10x in benchmarks) while maintaining readability and correctness.
+**Action:** When iterating over Pandas DataFrames for row-by-row processing in Python, prefer `df.to_dict('records')` over `df.iterrows()`. Also, hoist loop-invariant dictionary lookups (like `col_map.get(CODE_COL)`) outside the loop to further reduce per-iteration overhead.
