@@ -7,9 +7,16 @@ from datetime import datetime
 
 from .ocr_runtime_options import DEFAULT_RATE_DECIMAL_PLACES, normalize_rate_decimal_places
 
+# ⚡ Bolt Optimization:
+# Pre-compile frequently used regular expressions at the module scope
+# to avoid repeated parsing and dictionary cache lookup overhead during function calls.
+_DATE_FORMAT_PATTERN = re.compile(r"\d{4}/\d{2}/\d{2}")
+_DATE_FIND_PATTERN = re.compile(r"(?<!\d)((?:19|20)\d{2})\D*(\d{1,2})\D*(\d{1,2})(?!\d)")
+_NON_DIGIT_PATTERN = re.compile(r"[^\d]")
+
 
 def is_valid_date_format(value: str) -> bool:
-    if not re.fullmatch(r"\d{4}/\d{2}/\d{2}", value):
+    if not _DATE_FORMAT_PATTERN.fullmatch(value):
         return False
     try:
         datetime.strptime(value, "%Y/%m/%d")
@@ -23,13 +30,13 @@ def is_valid_rate_format(value: str) -> bool:
 
 
 def clean_date_text(text: str) -> str:
-    for match in re.finditer(r"(?<!\d)((?:19|20)\d{2})\D*(\d{1,2})\D*(\d{1,2})(?!\d)", text):
+    for match in _DATE_FIND_PATTERN.finditer(text):
         year, month, day = match.groups()
         candidate = f"{year}/{month.zfill(2)}/{day.zfill(2)}"
         if is_valid_date_format(candidate):
             return candidate
 
-    cleaned = re.sub(r"[^\d]", "", text)
+    cleaned = _NON_DIGIT_PATTERN.sub("", text)
     for start in range(0, max(0, len(cleaned) - 7)):
         chunk = cleaned[start : start + 8]
         if len(chunk) < 8:
