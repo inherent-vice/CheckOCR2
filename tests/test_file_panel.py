@@ -13,6 +13,7 @@ class FakeWidget:
         self.kwargs = kwargs
         self.pack_calls = []
         self.configure_calls = []
+        self.bind_calls = []
         self.__class__.created.append(self)
 
     def pack(self, **kwargs):
@@ -20,6 +21,27 @@ class FakeWidget:
 
     def configure(self, **kwargs):
         self.configure_calls.append(kwargs)
+
+    def bind(self, sequence, func, add=None):
+        self.bind_calls.append((sequence, func, add))
+
+    def after(self, ms, func=None, *args):
+        pass
+
+    def after_cancel(self, id):
+        pass
+
+    def winfo_exists(self):
+        return 1
+
+    def winfo_rootx(self):
+        return 0
+
+    def winfo_rooty(self):
+        return 0
+
+    def winfo_height(self):
+        return 0
 
 
 class FakeFrame(FakeWidget):
@@ -89,7 +111,21 @@ def test_create_file_panel_builds_entries_and_commands(monkeypatch):
     commands = [button.kwargs["command"] for button in FakeButton.created]
     assert commands == [app.browse_input_excel, app.browse_output_folder, app.open_output_folder]
     assert [button.kwargs["text"] for button in FakeButton.created] == ["찾기", "찾기", "📂"]
-    assert app.excel_entry.pack_calls[-1] == {"side": "left", "fill": "x", "expand": True, "padx": (0, 5)}
-    assert app.output_entry.pack_calls[-1] == {"side": "left", "fill": "x", "expand": True, "padx": (0, 5)}
+    assert app.excel_entry.pack_calls[-1] == {
+        "side": "left",
+        "fill": "x",
+        "expand": True,
+        "padx": (0, 5),
+    }
+    assert app.output_entry.pack_calls[-1] == {
+        "side": "left",
+        "fill": "x",
+        "expand": True,
+        "padx": (0, 5),
+    }
     assert app.open_folder_btn.pack_calls[-1] == {"side": "left", "padx": (5, 0)}
-    assert ("bg", "white") in [(key, value) for _widget, style in app.theme_manager.registered for key, value in style.items()]
+    assert ("bg", "white") in [
+        (key, value)
+        for _widget, style in app.theme_manager.registered
+        for key, value in style.items()
+    ]
