@@ -1,0 +1,3 @@
+## 2024-06-20 - Icon-Only Button Accessibility in Tkinter
+**Learning:** When using custom icon-only buttons in Tkinter applications, standard web accessibility tools (like ARIA labels) don't apply. Instead, implementing a custom, event-driven `ToolTip` class that listens to `<Enter>`, `<Leave>`, `<FocusIn>`, and `<FocusOut>` is an effective way to provide critical context and ensure keyboard accessibility.
+**Action:** When creating or maintaining icon-only buttons or ambiguous UI elements in Tkinter, always instantiate and attach a `ToolTip` widget. Ensure test mocks (like `FakeWidget`) are updated to stub out event binding and dimension query methods (`bind`, `after`, `winfo_rootx`, etc.) to support testing these enhancements.
