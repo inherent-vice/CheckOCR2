@@ -21,6 +21,27 @@ class FakeWidget:
     def configure(self, **kwargs):
         self.configure_calls.append(kwargs)
 
+    def bind(self, *args, **kwargs):
+        pass
+
+    def after(self, *args, **kwargs):
+        return 1
+
+    def after_cancel(self, *args, **kwargs):
+        pass
+
+    def winfo_exists(self):
+        return 1
+
+    def winfo_rootx(self):
+        return 0
+
+    def winfo_rooty(self):
+        return 0
+
+    def winfo_height(self):
+        return 0
+
 
 class FakeFrame(FakeWidget):
     created = []
@@ -36,6 +57,13 @@ class FakeEntry(FakeWidget):
 
 class FakeButton(FakeWidget):
     created = []
+
+
+class FakeToolTip:
+    def __init__(self, widget, text, delay=500):
+        self.widget = widget
+        self.text = text
+        self.delay = delay
 
 
 class FakeThemeManager:
@@ -75,6 +103,7 @@ def test_create_file_panel_builds_entries_and_commands(monkeypatch):
     for widget_class in (FakeFrame, FakeLabel, FakeEntry, FakeButton):
         widget_class.created = []
     fake_tk = SimpleNamespace(Frame=FakeFrame, Label=FakeLabel, Entry=FakeEntry, Button=FakeButton)
+    monkeypatch.setattr("checkocr2.ui.panels.file_panel.ToolTip", FakeToolTip)
     monkeypatch.setattr(file_panel, "tk", fake_tk)
     app = FakeApp()
     parent = object()
@@ -89,7 +118,21 @@ def test_create_file_panel_builds_entries_and_commands(monkeypatch):
     commands = [button.kwargs["command"] for button in FakeButton.created]
     assert commands == [app.browse_input_excel, app.browse_output_folder, app.open_output_folder]
     assert [button.kwargs["text"] for button in FakeButton.created] == ["찾기", "찾기", "📂"]
-    assert app.excel_entry.pack_calls[-1] == {"side": "left", "fill": "x", "expand": True, "padx": (0, 5)}
-    assert app.output_entry.pack_calls[-1] == {"side": "left", "fill": "x", "expand": True, "padx": (0, 5)}
+    assert app.excel_entry.pack_calls[-1] == {
+        "side": "left",
+        "fill": "x",
+        "expand": True,
+        "padx": (0, 5),
+    }
+    assert app.output_entry.pack_calls[-1] == {
+        "side": "left",
+        "fill": "x",
+        "expand": True,
+        "padx": (0, 5),
+    }
     assert app.open_folder_btn.pack_calls[-1] == {"side": "left", "padx": (5, 0)}
-    assert ("bg", "white") in [(key, value) for _widget, style in app.theme_manager.registered for key, value in style.items()]
+    assert ("bg", "white") in [
+        (key, value)
+        for _widget, style in app.theme_manager.registered
+        for key, value in style.items()
+    ]
