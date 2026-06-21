@@ -292,9 +292,9 @@ def _open_posix_output_folder(
     if cleaned_path.startswith(("\\", "//")):
         smb_path = "smb:" + cleaned_path.replace("\\", "/")
         app.logger.info(f"{system_name} SMB 경로 변환 후: {smb_path}")
-        run([command, smb_path], check=True, timeout=10)
+        run([command, "--", smb_path], check=True, timeout=10)
         app.logger.info(f"출력 폴더 열기 시도 ({system_name} smb) 완료")
     else:
         app.logger.info(f"{system_name} 로컬 경로: {cleaned_path}")
-        run([command, cleaned_path], check=True, timeout=10)
+        run([command, "--", cleaned_path], check=True, timeout=10)
         app.logger.info(f"출력 폴더 열기 시도 ({system_name}) 완료")
