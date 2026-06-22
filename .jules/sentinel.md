@@ -1,0 +1,4 @@
+## 2024-05-24 - Prevent Argument Injection in POSIX Folder Actions
+**Vulnerability:** The POSIX folder opening functions in `checkocr2/ui/folder_actions.py` directly passed user-controlled paths to the `open` or `xdg-open` commands via `subprocess.run([command, path])`. If a user selected a path starting with a hyphen (e.g., `-rf`), it could be interpreted as a flag by the command, leading to argument injection vulnerabilities.
+**Learning:** Argument injection is a common risk when passing unsanitized paths or variables to command-line tools without properly separating options from positional arguments.
+**Prevention:** Always prepend the `--` argument separator before user-controlled positional arguments when using commands that parse flags in `subprocess.run` (e.g., `subprocess.run([command, "--", path])`).

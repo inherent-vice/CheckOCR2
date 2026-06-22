@@ -289,6 +289,8 @@ def _open_posix_output_folder(
     system_name: str,
     run: Callable[..., object],
 ) -> None:
+    # Prevent argument injection if the path starts with a hyphen
+    # Note: xdg-open doesn't support '--' as an option terminator, so we prepend './' for local relative paths starting with '-'
     if cleaned_path.startswith(("\\", "//")):
         smb_path = "smb:" + cleaned_path.replace("\\", "/")
         app.logger.info(f"{system_name} SMB 경로 변환 후: {smb_path}")
@@ -296,5 +298,14 @@ def _open_posix_output_folder(
         app.logger.info(f"출력 폴더 열기 시도 ({system_name} smb) 완료")
     else:
         app.logger.info(f"{system_name} 로컬 경로: {cleaned_path}")
-        run([command, cleaned_path], check=True, timeout=10)
+        safe_path = cleaned_path
+        if safe_path.startswith("-"):
+            safe_path = "./" + safe_path
+
+        # open command (macOS) supports '--', xdg-open (Linux) does not. We'll use the safe_path to handle both
+        if command == "open":
+            run([command, "--", safe_path], check=True, timeout=10)
+        else:
+            run([command, safe_path], check=True, timeout=10)
+
         app.logger.info(f"출력 폴더 열기 시도 ({system_name}) 완료")
