@@ -334,3 +334,29 @@ def test_legacy_app_folder_methods_delegate(ocr_module, monkeypatch):
         ("open_output", app),
         ("load_excel", app),
     ]
+
+def test_open_output_folder_posix_prevents_argument_injection_macos():
+    app = FakeApp("-rf /")
+    runs = []
+
+    folder_actions.open_output_folder(
+        app,
+        system=lambda: "Darwin",
+        run=lambda args, *, check, timeout: runs.append((args, check, timeout)),
+        showerror=lambda title, message: None,
+    )
+
+    assert runs == [(["open", "--", "-rf /"], True, 10)]
+
+def test_open_output_folder_posix_prevents_argument_injection_linux():
+    app = FakeApp("-rf /")
+    runs = []
+
+    folder_actions.open_output_folder(
+        app,
+        system=lambda: "Linux",
+        run=lambda args, *, check, timeout: runs.append((args, check, timeout)),
+        showerror=lambda title, message: None,
+    )
+
+    assert runs == [(["xdg-open", "./-rf /"], True, 10)]
