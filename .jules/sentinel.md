@@ -1,0 +1,4 @@
+## 2024-10-24 - [Argument Injection in `subprocess.run`]
+**Vulnerability:** User-controlled folder paths passed directly to `subprocess.run(["open", path])` (macOS) and `subprocess.run(["xdg-open", path])` (Linux) allow for Argument Injection if the path starts with a hyphen `-` (e.g., `-n` or `-h`). This can cause unexpected commands to be executed or alter process behavior maliciously.
+**Learning:** External commands that open files or URLs often interpret arguments starting with hyphens as options rather than file paths. Without termination flags (`--`) or relative path identifiers (`./`), raw user strings lead directly to argument injection when dynamically executing these utilities.
+**Prevention:** For `open` (macOS), explicitly append the argument terminator `--` before the user-supplied path argument. For `xdg-open` (Linux) and similar commands that do not support `--`, safely anchor relative paths starting with a hyphen by prepending `./`.
