@@ -72,9 +72,7 @@ def test_browse_input_excel_sets_input_output_and_logs_parent_folder():
 
     folder_actions.browse_input_excel(app, askopenfilename=askopenfilename)
 
-    assert calls == [
-        {"title": "엑셀 파일 선택", "filetypes": [("Excel files", "*.xlsx;*.xls")]}
-    ]
+    assert calls == [{"title": "엑셀 파일 선택", "filetypes": [("Excel files", "*.xlsx;*.xls")]}]
     assert app.input_excel_path.get() == r"C:\input\source.xlsx"
     assert app.output_folder_path.get() == "C:/input"
     assert ("info", r"Excel 파일 선택됨: C:\input\source.xlsx") in app.logger.entries
@@ -334,3 +332,29 @@ def test_legacy_app_folder_methods_delegate(ocr_module, monkeypatch):
         ("open_output", app),
         ("load_excel", app),
     ]
+
+
+def test_open_output_folder_posix_prevents_argument_injection():
+    app = FakeApp("-R")
+    runs = []
+
+    folder_actions.open_output_folder(
+        app,
+        system=lambda: "Linux",
+        run=lambda args, *, check, timeout: runs.append((args, check, timeout)),
+        showerror=lambda title, message: None,
+    )
+
+    assert runs == [(["xdg-open", "./-R"], True, 10)]
+
+    app_mac = FakeApp("-R")
+    runs.clear()
+
+    folder_actions.open_output_folder(
+        app_mac,
+        system=lambda: "Darwin",
+        run=lambda args, *, check, timeout: runs.append((args, check, timeout)),
+        showerror=lambda title, message: None,
+    )
+
+    assert runs == [(["open", "--", "-R"], True, 10)]
