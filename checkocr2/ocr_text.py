@@ -7,9 +7,17 @@ from datetime import datetime
 
 from .ocr_runtime_options import DEFAULT_RATE_DECIMAL_PLACES, normalize_rate_decimal_places
 
+_RE_DATE_FORMAT = re.compile(r"\d{4}/\d{2}/\d{2}")
+_RE_RATE_FORMAT = re.compile(r"\d+\.\d+")
+_RE_DATE_FINDER = re.compile(r"(?<!\d)((?:19|20)\d{2})\D*(\d{1,2})\D*(\d{1,2})(?!\d)")
+_RE_NON_DIGITS = re.compile(r"[^\d]")
+_RE_NON_DIGITS_DOTS = re.compile(r"[^\d.]")
+_RE_RATE_DOT_FORMAT = re.compile(r"\d+\.")
+_RE_DIGITS = re.compile(r"\d+")
+
 
 def is_valid_date_format(value: str) -> bool:
-    if not re.fullmatch(r"\d{4}/\d{2}/\d{2}", value):
+    if not _RE_DATE_FORMAT.fullmatch(value):
         return False
     try:
         datetime.strptime(value, "%Y/%m/%d")
@@ -19,17 +27,17 @@ def is_valid_date_format(value: str) -> bool:
 
 
 def is_valid_rate_format(value: str) -> bool:
-    return bool(re.fullmatch(r"\d+\.\d+", value))
+    return bool(_RE_RATE_FORMAT.fullmatch(value))
 
 
 def clean_date_text(text: str) -> str:
-    for match in re.finditer(r"(?<!\d)((?:19|20)\d{2})\D*(\d{1,2})\D*(\d{1,2})(?!\d)", text):
+    for match in _RE_DATE_FINDER.finditer(text):
         year, month, day = match.groups()
         candidate = f"{year}/{month.zfill(2)}/{day.zfill(2)}"
         if is_valid_date_format(candidate):
             return candidate
 
-    cleaned = re.sub(r"[^\d]", "", text)
+    cleaned = _RE_NON_DIGITS.sub("", text)
     for start in range(0, max(0, len(cleaned) - 7)):
         chunk = cleaned[start : start + 8]
         if len(chunk) < 8:
@@ -65,22 +73,22 @@ def clean_rate_text(text: str, precision: int = DEFAULT_RATE_DECIMAL_PLACES) -> 
         .replace("·", ".")
         .replace("ㆍ", ".")
     )
-    cleaned = re.sub(r"[^\d.]", "", cleaned)
+    cleaned = _RE_NON_DIGITS_DOTS.sub("", cleaned)
     if cleaned.count(".") > 1:
         parts = cleaned.split(".")
         cleaned = parts[0] + "." + "".join(parts[1:])
 
-    if re.fullmatch(r"\d+\.\d+", cleaned):
+    if _RE_RATE_FORMAT.fullmatch(cleaned):
         try:
             return f"{float(cleaned):.{precision}f}"
         except ValueError:
             return cleaned
-    if re.fullmatch(r"\d+\.", cleaned):
+    if _RE_RATE_DOT_FORMAT.fullmatch(cleaned):
         try:
             return f"{float(cleaned[:-1]):.{precision}f}"
         except ValueError:
             return cleaned[:-1]
-    if re.fullmatch(r"\d+", cleaned):
+    if _RE_DIGITS.fullmatch(cleaned):
         if len(cleaned) == 1:
             return f"{cleaned}.{('0' * precision)}"
         if len(cleaned) <= 6:
