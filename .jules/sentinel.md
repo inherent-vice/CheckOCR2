@@ -1,0 +1,4 @@
+## 2024-06-26 - Prevent Argument Injection in Subprocess Calls
+**Vulnerability:** In `checkocr2/ui/folder_actions.py`, `subprocess.run` was passing user-controlled folder paths directly to OS-specific file openers (`open`, `xdg-open`). If a user provided a path starting with a hyphen (e.g., `-R`), it could be interpreted as an argument/flag by the command rather than a file path, leading to argument injection vulnerabilities.
+**Learning:** External commands like `open` or `xdg-open` may interpret arguments starting with a hyphen as options rather than positional arguments.
+**Prevention:** To prevent argument injection, always prepend `--` to mark the end of options for commands that support it (like macOS `open`), or prepend `./` to local paths for commands that don't (like Linux `xdg-open`).

@@ -257,9 +257,7 @@ def _prepare_unc_output_folder(
                 makedirs(cleaned_path_windows, exist_ok=True)
                 app.logger.info(f"UNC 네트워크 폴더 생성됨: {cleaned_path_windows}")
             else:
-                app.logger.warning(
-                    f"네트워크 서버에 접근할 수 없습니다: {server_share}"
-                )
+                app.logger.warning(f"네트워크 서버에 접근할 수 없습니다: {server_share}")
                 showwarning(
                     "네트워크 오류",
                     f"네트워크 서버에 접근할 수 없습니다.\n\n"
@@ -296,5 +294,15 @@ def _open_posix_output_folder(
         app.logger.info(f"출력 폴더 열기 시도 ({system_name} smb) 완료")
     else:
         app.logger.info(f"{system_name} 로컬 경로: {cleaned_path}")
-        run([command, cleaned_path], check=True, timeout=10)
+
+        if command == "open":
+            run([command, "--", cleaned_path], check=True, timeout=10)
+        elif command == "xdg-open":
+            safe_path = cleaned_path
+            if safe_path.startswith("-"):
+                safe_path = "./" + safe_path
+            run([command, safe_path], check=True, timeout=10)
+        else:
+            run([command, cleaned_path], check=True, timeout=10)
+
         app.logger.info(f"출력 폴더 열기 시도 ({system_name}) 완료")
