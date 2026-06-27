@@ -238,7 +238,7 @@ def test_open_output_folder_posix_unc_converts_to_smb_url():
         showerror=lambda title, message: None,
     )
 
-    assert runs == [(["open", "smb://server/share/folder"], True, 10)]
+    assert runs == [(["open", "--", "smb://server/share/folder"], True, 10)]
 
 
 def test_open_output_folder_reports_command_failure():
