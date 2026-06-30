@@ -1,0 +1,4 @@
+## 2024-06-30 - Fix Argument Injection in UI Actions
+**Vulnerability:** Argument Injection vulnerability found in `checkocr2/ui/folder_actions.py` where a user-provided file path could be interpreted as a command-line flag (e.g., `-h`) by `open` or `xdg-open` because it wasn't prefixed with `--` or `./`.
+**Learning:** Command execution using `subprocess.run` with dynamically generated paths requires explicitly marking the end of options. Failing to prepend `--` (for macOS) or `./` (for Linux) can allow users to inject arbitrary flags by starting the path with `-`.
+**Prevention:** Always sanitize dynamically constructed inputs destined for the shell by explicitly prefixing paths starting with a hyphen `-` with `--` (for supporting commands) or `./` (for non-supporting commands like `xdg-open`), to ensure they are treated as positional arguments rather than options.
